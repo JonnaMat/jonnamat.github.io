@@ -7,6 +7,7 @@ import flashheadDeepDive from './flashhead-deep-dive.md?raw';
 import howToPruneAttention from './how-to-prune-attention.md?raw';
 import cosmosReason2Report from './cosmos-reason2-report.md?raw';
 import crossEntropyLoss from './cross-entropy-loss.md?raw';
+import pi05StrixHalo from './pi05-strix-halo.md?raw';
 
 export interface CardFrontmatter {
   title: string;
@@ -19,6 +20,8 @@ export interface CardFrontmatter {
   kind: 'blog' | 'award' | 'case-study' | 'deep-dive';
   sourceLabel?: string;
   ctaLabel?: string;
+  link2?: string;
+  ctaLabel2?: string;
   keyPoints?: string[];
   related?: string[];
 }
@@ -33,6 +36,7 @@ const cardRegistry: Record<string, string> = {
   'how-to-prune-attention': howToPruneAttention,
   'cosmos-reason2-report': cosmosReason2Report,
   'cross-entropy-loss': crossEntropyLoss,
+  'pi05-strix-halo': pi05StrixHalo,
 };
 
 export function loadCard(slug: string): CardContent | null {

@@ -38,6 +38,10 @@ const articleSummaries: Record<
     summary:
       "K-means took 6 hours. Balanced clusters were an accident. Why heads are the bottleneck.",
   },
+  "pi05-strix-halo": {
+    summary:
+      "π0.5 VLA inference under 100 ms on an embedded AMD iGPU. No accuracy loss.",
+  },
 };
 
 const smallCardLogoBadgeClass =
@@ -204,6 +208,59 @@ export function Card({
             >
               Learn more →
             </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (card.cardType === "feature") {
+    const handleFeatureClick = (e: React.MouseEvent) => {
+      if (hasMoved) {
+        e.preventDefault();
+        e.stopPropagation();
+      } else {
+        handleReadMoreClick(e);
+      }
+    };
+
+    return (
+      <div
+        data-card-id={card.id}
+        className={`${baseCardClass} w-[28rem] group ${isDragging ? "card-shadow-drag scale-105" : "card-shadow-base"} ${draggableCardClass} ${highlightClass}`}
+        style={style}
+        onMouseDown={handleMouseDown}
+        onMouseEnter={() => !isDraggingAnother && handleMouseEnter()}
+        onMouseLeave={() => !isDraggingAnother && handleMouseLeave()}
+        onClick={handleFeatureClick}
+      >
+        <div className="relative cursor-pointer">
+          {card.video ? (
+            <video
+              ref={(el) => {
+                if (el) el.muted = true;
+              }}
+              src={card.video}
+              poster={card.image}
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="w-full h-auto min-h-[7rem] group-hover:opacity-80 transition-opacity"
+            />
+          ) : (
+            <img
+              src={card.image}
+              alt={card.imageAlt || card.title}
+              className="w-full h-auto min-h-[7rem] group-hover:opacity-80 transition-opacity"
+            />
+          )}
+          <div className="media-fade-bottom-strong" />
+          <div className="absolute top-2 right-2">
+            <span className="badge badge-cyan">Blog Post</span>
+          </div>
+          <div className="absolute bottom-0 left-0 right-0 p-3">
+            <h3 className={cardContentTitleClass}>{card.title}</h3>
           </div>
         </div>
       </div>
@@ -474,6 +531,7 @@ export function Card({
   const slug = card.link.split("/").pop() || "";
   const content = articleSummaries[slug];
   const isImageCard = slug === "cosmos-reason2-report";
+  const headerImage = card.image;
 
   return (
     <div
@@ -485,6 +543,20 @@ export function Card({
       onMouseLeave={() => !isDraggingAnother && handleMouseLeave()}
       onClick={handleClick}
     >
+      {headerImage && !isImageCard && (
+        <div className="relative h-28 overflow-hidden">
+          <img
+            src={headerImage}
+            alt={card.imageAlt || card.title}
+            className="w-full h-full object-cover opacity-70"
+          />
+          <div className="media-fade-top" />
+          <div className="absolute top-2 right-2">
+            <span className="badge badge-cyan">Blog Post</span>
+          </div>
+        </div>
+      )}
+
       {isImageCard && (
         <div className="relative h-28 overflow-hidden">
           <img
@@ -502,12 +574,12 @@ export function Card({
       <div className="p-4">
         <div className="flex items-start justify-between gap-2 mb-2">
           <h3 className={`${cardContentTitleClass} flex-1`}>{card.title}</h3>
-          {!isImageCard && (
+          {!isImageCard && !headerImage && (
             <span className="badge badge-cyan shrink-0">Blog Post</span>
           )}
         </div>
 
-        {content?.summary && !isImageCard && (
+        {content?.summary && !isImageCard && !headerImage && (
           <p className="text-xs text-dracula-comment line-clamp-2 mb-2">
             {content.summary}
           </p>

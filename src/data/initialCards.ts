@@ -1,4 +1,5 @@
 import crossEntropyLossImg from '../assets/cross-entropy-loss.png';
+import pi05RobotImg from '../assets/pi05-robot.jpg';
 
 export interface CardData {
   id: string;
@@ -18,9 +19,11 @@ export interface CardData {
     | "space"
     | "youtube"
     | "case-study"
-    | "deep-dive";
+    | "deep-dive"
+    | "feature";
   image?: string;
   imageAlt?: string;
+  video?: string;
 }
 
 export interface Viewport {
@@ -40,8 +43,8 @@ export const DEFAULT_CARDS: CardData[] = [
   // FlashHead
   {
     id: "c10",
-    x: 79,
-    y: 403,
+    x: 101,
+    y: 337,
     zIndex: 1,
     title: "FlashHead: Accelerating Language Model Inference",
     description:
@@ -63,8 +66,8 @@ export const DEFAULT_CARDS: CardData[] = [
   },
   {
     id: "c12",
-    x: 420,
-    y: 129,
+    x: 414,
+    y: 110,
     zIndex: 1,
     title: "flash-head",
     description: "vLLM plugin • embedl/flash-head",
@@ -135,8 +138,8 @@ export const DEFAULT_CARDS: CardData[] = [
   // Case Studies
   {
     id: "c15",
-    x: 1385,
-    y: -253,
+    x: 1365,
+    y: -340,
     zIndex: 1,
     title: "Talk @ EdgeAI Foundation 2025",
     description: "The Optimization Trap in EdgeAI",
@@ -146,8 +149,8 @@ export const DEFAULT_CARDS: CardData[] = [
   },
   {
     id: "c11",
-    x: 1364,
-    y: 360,
+    x: 2011,
+    y: 189,
     zIndex: 1,
     title: "Cosmos-Reason2: On-Device Inference Report",
     description:
@@ -157,8 +160,8 @@ export const DEFAULT_CARDS: CardData[] = [
   },
   {
     id: "c21",
-    x: 1585,
-    y: -68,
+    x: 1456,
+    y: -80,
     zIndex: 1,
     title:
       "Optimizing Vision Transformers for Peak Performance on NVIDIA Jetson AGX Orin",
@@ -170,8 +173,8 @@ export const DEFAULT_CARDS: CardData[] = [
   },
   {
     id: "c23",
-    x: 1823,
-    y: -186,
+    x: 1727,
+    y: -276,
     zIndex: 1,
     title: "Semantic Segmentation in Real-Time on TI's TDA4VM",
     description:
@@ -182,9 +185,9 @@ export const DEFAULT_CARDS: CardData[] = [
   },
   {
     id: "c22",
-    x: 1307,
-    y: 19,
-    zIndex: 1,
+    x: 1262,
+    y: -5,
+    zIndex: 2,
     title: "How to Prune Attention",
     description:
       "Research explainer on pruning attention heads, channels per head, and embedding width.",
@@ -207,9 +210,24 @@ export const DEFAULT_CARDS: CardData[] = [
     cardType: "deep-dive",
   },
   {
+    id: "pi05-strix-halo",
+    x: 716,
+    y: 565,
+    zIndex: 1,
+    title: "Robot Reasoning Under 100 ms: π0.5 on AMD Strix Halo",
+    description:
+      "Optimizing Physical Intelligence's π0.5 vision-language-action model for the AMD Ryzen AI Embedded iGPU. Sub-100 ms reasoning, no accuracy loss.",
+    type: "article",
+    image: pi05RobotImg,
+    imageAlt: "Robot arm controlled by π0.5 manipulating bowls on a table",
+    video: "pi05/card.mp4",
+    link: "pi05-strix-halo",
+    cardType: "feature",
+  },
+  {
     id: "c16",
-    x: 1972,
-    y: 41,
+    x: 1022,
+    y: -115,
     zIndex: 1,
     title: "Talk @ GAIA 2025",
     description:
@@ -221,8 +239,8 @@ export const DEFAULT_CARDS: CardData[] = [
   // Research
   {
     id: "c14",
-    x: 1058,
-    y: 518,
+    x: 1762,
+    y: 444,
     zIndex: 1,
     title: "Edge Inference Benchmarks",
     description: "Edge Inference Benchmarks for Qwen3.5 on NVIDIA AGX Orin",

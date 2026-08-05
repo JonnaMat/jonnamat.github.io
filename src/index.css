@@ -124,7 +124,7 @@ body {
     }
 
     .modal-surface-blog {
-        @apply max-w-2xl max-h-[85vh] border-dracula-cyan/30;
+        @apply max-w-4xl max-h-[85vh] border-dracula-cyan/30;
     }
 
     .modal-surface-case-study {
@@ -488,6 +488,17 @@ body {
         text-decoration: underline;
     }
 
+    .markdown-body blockquote a,
+    .markdown-body em a {
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+
+    .markdown-body blockquote strong {
+        color: inherit;
+    }
+
     .markdown-body code {
         background: var(--dracula-selection);
         padding: 0.2em 0.4em;
@@ -510,6 +521,13 @@ body {
         background: transparent;
         padding: 0;
         color: var(--dracula-foreground);
+    }
+
+    .markdown-body video,
+    .markdown-body img {
+        max-width: 100%;
+        border-radius: 12px;
+        margin: 0.5em 0;
     }
 
     .markdown-body blockquote {

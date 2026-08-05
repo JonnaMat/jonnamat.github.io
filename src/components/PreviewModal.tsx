@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useCanvasStore } from "../store/canvasStore";
 import {
   articleContent,
@@ -147,6 +148,83 @@ function TransformerPruningExplorer() {
   );
 }
 
+const CHUNK_ACTIONS = 50;
+const MS_PER_ACTION = 20; // 50 Hz control rate
+
+function mixHex(a: string, b: string, f: number): string {
+  const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16));
+  const pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
+  const m = pa.map((v, i) => Math.round(v + (pb[i] - v) * f));
+  return `#${m.map((v) => v.toString(16).padStart(2, "0")).join("")}`;
+}
+
+function cadenceColor(f: number): string {
+  return f < 0.5
+    ? mixHex("#50FA7B", "#F1FA8C", f * 2)
+    : mixHex("#F1FA8C", "#FFB86C", (f - 0.5) * 2);
+}
+
+function CadenceExplorer() {
+  const [ms, setMs] = useState(100);
+  const every = Math.min(
+    CHUNK_ACTIONS,
+    Math.max(1, Math.round(ms / MS_PER_ACTION)),
+  );
+
+  const points = Array.from({ length: CHUNK_ACTIONS }, (_, i) => {
+    const t = i / (CHUNK_ACTIONS - 1);
+    return {
+      x: 13 + t * 774,
+      y: 78 - 40 * Math.sin(t * Math.PI * 1.7 + 0.4),
+    };
+  });
+
+  return (
+    <div className="rounded-xl border border-dracula-selection bg-dracula-bg-dark p-4 my-2">
+      <div className="flex items-baseline justify-between gap-3 flex-wrap mb-1">
+        <span className="text-sm font-semibold text-dracula-foreground">
+          Inference latency → replanning cadence
+        </span>
+        <span className="font-mono text-sm text-dracula-cyan">
+          {ms} ms → fresh prediction every {every} action{every > 1 ? "s" : ""}
+        </span>
+      </div>
+      <input
+        type="range"
+        min={50}
+        max={CHUNK_ACTIONS * MS_PER_ACTION}
+        step={50}
+        value={ms}
+        onChange={(e) => setMs(Number(e.target.value))}
+        className="w-full accent-dracula-cyan mb-2"
+        aria-label="Inference latency in milliseconds"
+      />
+      <svg viewBox="0 0 800 130" className="w-full h-auto" role="img"
+        aria-label={`A 50-action chunk with a fresh prediction every ${every} actions`}>
+        {points.map((p, i) => {
+          const age = i % every;
+          const denom = Math.max(every - 1, 1);
+          return (
+            <circle key={i} cx={p.x} cy={p.y} r={6}
+              fill={cadenceColor(age / denom)} stroke="#191A21" strokeWidth={1.5} />
+          );
+        })}
+        {points.map((p, i) =>
+          i % every === 0 ? (
+            <circle key={`r${i}`} cx={p.x} cy={p.y} r={11}
+              fill="none" stroke="#8BE9FD" strokeWidth={3} />
+          ) : null,
+        )}
+      </svg>
+      <div className="text-xs text-dracula-comment mt-2">
+        One 50-action chunk at 50 Hz (20 ms per action). Teal rings mark when
+        the robot receives a fresh prediction; dots fade from green to orange
+        as the plan goes stale. At 1000 ms the entire chunk runs open loop.
+      </div>
+    </div>
+  );
+}
+
 function AnimatedNumber({
   value,
   suffix = "",
@@ -223,10 +301,13 @@ export function PreviewModal() {
     "how-to-prune-attention",
     "cosmos-reason2-report",
     "cross-entropy-loss",
+    "pi05-strix-halo",
   ];
   const [markdownContent, setMarkdownContent] = useState<ReturnType<
     typeof loadCard
   > | null>(null);
+  const markdownRef = useRef<HTMLDivElement>(null);
+  const [cadenceHost, setCadenceHost] = useState<HTMLElement | null>(null);
   const isDeepDive = previewCard?.cardType === "deep-dive";
   const hasMarkdownContent = markdownSlugs.includes(slug);
 
@@ -251,6 +332,17 @@ export function PreviewModal() {
     const card = loadCard(slug);
     setMarkdownContent(card);
   }, [slug, hasMarkdownContent]);
+
+  useEffect(() => {
+    if (!markdownContent) {
+      setCadenceHost(null);
+      return;
+    }
+    setCadenceHost(
+      (markdownRef.current?.querySelector("#pi05-cadence") as HTMLElement) ??
+        null,
+    );
+  }, [markdownContent]);
 
   const paperDetails = hasMarkdownContent ? null : paperContent[slug];
   const ghContent = hasMarkdownContent ? null : githubContent[ghSlug];
@@ -1000,6 +1092,13 @@ export function PreviewModal() {
     (hasMarkdownContent
       ? (markdownContent?.frontmatter as unknown as { link?: string })?.link
       : previewCard?.link?.includes("://"));
+  const secondaryAction = hasMarkdownContent
+    ? (markdownContent?.frontmatter as unknown as {
+        link2?: string;
+        ctaLabel2?: string;
+      })
+    : undefined;
+  const showSecondaryAction = !isDeepDive && secondaryAction?.link2;
 
   return (
     <div
@@ -1023,23 +1122,37 @@ export function PreviewModal() {
                 {previewCard.title}
               </h2>
             </div>
-            {showArticleAction && (
-              <a
-                href={
-                  hasMarkdownContent
-                    ? (
-                        markdownContent?.frontmatter as unknown as {
-                          link?: string;
-                        }
-                      )?.link || previewCard?.link
-                    : previewCard?.link
-                }
-                target="_blank"
-                rel="noopener noreferrer"
-                className={articleActionClass}
-              >
-                <ExternalLinkIcon /> {content?.ctaLabel || "Open on HF"}
-              </a>
+            {(showArticleAction || showSecondaryAction) && (
+              <div className="flex flex-col gap-2 shrink-0 items-stretch">
+                {showArticleAction && (
+                  <a
+                    href={
+                      hasMarkdownContent
+                        ? (
+                            markdownContent?.frontmatter as unknown as {
+                              link?: string;
+                            }
+                          )?.link || previewCard?.link
+                        : previewCard?.link
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={articleActionClass}
+                  >
+                    <ExternalLinkIcon /> {content?.ctaLabel || "Open on HF"}
+                  </a>
+                )}
+                {showSecondaryAction && (
+                  <a
+                    href={secondaryAction?.link2}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={articleActionClass}
+                  >
+                    <ExternalLinkIcon /> {secondaryAction?.ctaLabel2 || "Learn more"}
+                  </a>
+                )}
+              </div>
             )}
           </div>
 
@@ -1067,12 +1180,14 @@ export function PreviewModal() {
 
           {markdownContent && (
             <div
+              ref={markdownRef}
               className="prose prose-invert prose-sm max-w-none mb-6 markdown-body"
               dangerouslySetInnerHTML={{
                 __html: parseMarkdown(markdownContent.body),
               }}
             />
           )}
+          {cadenceHost && createPortal(<CadenceExplorer />, cadenceHost)}
 
           {isDeepDive && slug === "how-to-prune-attention" && (
             <TransformerPruningExplorer />
