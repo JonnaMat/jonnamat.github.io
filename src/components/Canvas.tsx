@@ -8,7 +8,7 @@ import { ArrowOverlay } from './ArrowOverlay';
 
 export function Canvas() {
   const canvasRef = useRef<HTMLDivElement>(null);
-  const { cards, viewport, loadFromCookie, pan, zoom, draggedCardId, annotations } = useCanvasStore();
+  const { cards, viewport, loadFromCookie, openPreviewFromUrl, pan, zoom, draggedCardId, annotations } = useCanvasStore();
   const isPanning = useRef(false);
   const lastPos = useRef({ x: 0, y: 0 });
   const [panCount, setPanCount] = useState(0);
@@ -16,7 +16,8 @@ export function Canvas() {
 
   useEffect(() => {
     loadFromCookie();
-  }, [loadFromCookie]);
+    openPreviewFromUrl();
+  }, [loadFromCookie, openPreviewFromUrl]);
 
   useEffect(() => {
     setShowHint(panCount < 3);

@@ -5,6 +5,20 @@ import rawAnnotations from '../data/annotations.json';
 
 const COOKIE_KEY = 'spatial-canvas-layout';
 const COOKIE_EXPIRY = 30;
+const CARD_URL_PARAM = 'card';
+
+const readCardIdFromUrl = (): string | null =>
+  new URLSearchParams(window.location.search).get(CARD_URL_PARAM);
+
+const writeCardIdToUrl = (cardId: string | null) => {
+  const url = new URL(window.location.href);
+  if (cardId) {
+    url.searchParams.set(CARD_URL_PARAM, cardId);
+  } else {
+    url.searchParams.delete(CARD_URL_PARAM);
+  }
+  window.history.replaceState(null, '', url);
+};
 
 export interface ArrowAnnotation {
   cardId: string;
@@ -39,6 +53,7 @@ interface CanvasStore {
   zoom: (delta: number, mouseX?: number, mouseY?: number) => void;
   reset: () => void;
   openPreview: (card: CardData) => void;
+  openPreviewFromUrl: () => void;
   closePreview: () => void;
   navigateToCard: (cardId: string) => void;
   clearHighlight: () => void;
@@ -179,14 +194,28 @@ export const useCanvasStore = create<CanvasStore>((set, get) => ({
       annotations: DEFAULT_ANNOTATIONS,
     });
     get().clearCookie();
+    writeCardIdToUrl(null);
   },
 
   openPreview: (card: CardData) => {
     set({ previewCard: card });
+    writeCardIdToUrl(card.id);
+  },
+
+  openPreviewFromUrl: () => {
+    const cardId = readCardIdFromUrl();
+    if (!cardId) return;
+    const card = get().cards.find((c) => c.id === cardId);
+    if (card) {
+      set({ previewCard: card });
+    } else {
+      writeCardIdToUrl(null);
+    }
   },
 
   closePreview: () => {
     set({ previewCard: null });
+    writeCardIdToUrl(null);
   },
 
   navigateToCard: (cardId: string) => {
@@ -205,6 +234,7 @@ export const useCanvasStore = create<CanvasStore>((set, get) => ({
     const newOffsetX = screenCenterX - cardCenterX * viewport.scale;
     const newOffsetY = screenCenterY - cardCenterY * viewport.scale;
 
+    writeCardIdToUrl(null);
     set({
       previewCard: null,
       highlightedCardId: cardId,
