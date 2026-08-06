@@ -1,5 +1,6 @@
 import crossEntropyLossImg from '../assets/cross-entropy-loss.png';
 import pi05RobotImg from '../assets/pi05-robot.jpg';
+import alpamayo2DenoisingImg from '../assets/alpamayo2-denoising.gif';
 
 export interface CardData {
   id: string;
@@ -90,8 +91,8 @@ export const DEFAULT_CARDS: CardData[] = [
   // Master Thesis
   {
     id: "c19",
-    x: 1026,
-    y: 1040,
+    x: 1118,
+    y: 1166,
     zIndex: 1,
     title:
       "The Impact of Deep Neural Network Pruning on the Hyperparameter Performance Space",
@@ -102,8 +103,8 @@ export const DEFAULT_CARDS: CardData[] = [
   },
   {
     id: "c18",
-    x: 1232,
-    y: 1148,
+    x: 1377,
+    y: 1052,
     zIndex: 1,
     title: "Talk @ tinyML EMEA 2023",
     description:
@@ -211,8 +212,8 @@ export const DEFAULT_CARDS: CardData[] = [
   },
   {
     id: "pi05-strix-halo",
-    x: 716,
-    y: 565,
+    x: 622,
+    y: 737,
     zIndex: 1,
     title: "Robot Reasoning Under 100 ms: π0.5 on AMD Strix Halo",
     description:
@@ -223,6 +224,19 @@ export const DEFAULT_CARDS: CardData[] = [
     video: "pi05/card.mp4",
     link: "pi05-strix-halo",
     cardType: "feature",
+  },
+  {
+    id: "alpamayo-2-super",
+    x: 963,
+    y: 535,
+    zIndex: 1,
+    title: "Alpamayo 2 Super: The Expert That Didn't Grow",
+    description:
+      "Analysis of NVIDIA's 34B VLA model for autonomous driving: the vision-language backbone grew 4× while the action expert stayed at 2.3B. Scene understanding, not control, is the bottleneck.",
+    type: "article",
+    image: alpamayo2DenoisingImg,
+    imageAlt: "Flow-matching denoising of driving trajectories across 10 steps",
+    link: "https://hfviewer.com/blog/alpamayo-2-super",
   },
   {
     id: "c16",

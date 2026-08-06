@@ -122,6 +122,19 @@ export const articleContent: Record<
     quote:
       "The pruned model achieved a notable reduction in latency—15.5 ms compared to the 46.76 ms of the baseline, which is a 3× speedup.",
   },
+  "alpamayo-2-super": {
+    hook: "NVIDIA's Alpamayo 2 Super scales the vision-language backbone 4x (8B to 32B) while the action expert stays at 2.3B. An analysis of why capability in autonomous driving lives in scene understanding, not control.",
+    quote:
+      "A parameter added to the backbone pays out across the entire task surface.",
+    tags: ["Autonomous Driving", "VLA", "Scaling"],
+    ctaLabel: "Read the blog post",
+    keyPoints: [
+      "8B → 32B, an unmodified Qwen3-VL-32B inherited through Cosmos 3 Super",
+      "2.3B → 2.3B, deeper and narrower, its attention pinned to the backbone's KV geometry",
+      "Understanding benchmarks moved most: AlpaSim 0.81 → 1.50, LingoQA 74.2 → 79.2",
+      "Positioned for the cloud by NVIDIA's own model card, and shaped like a teacher for distillation",
+    ],
+  },
   "4347835": {
     kind: "award",
     hook: "Grand Prize for Engineering - Rising Star, issued by Ny Teknik in November 2024.",

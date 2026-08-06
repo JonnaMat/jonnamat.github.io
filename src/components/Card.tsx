@@ -42,6 +42,10 @@ const articleSummaries: Record<
     summary:
       "π0.5 VLA inference under 100 ms on an embedded AMD iGPU. No accuracy loss.",
   },
+  "alpamayo-2-super": {
+    summary:
+      "NVIDIA grew the VLA backbone 4x but kept the action expert at 2.3B. Scene understanding, not control, is the bottleneck.",
+  },
 };
 
 const smallCardLogoBadgeClass =
@@ -579,7 +583,7 @@ export function Card({
           )}
         </div>
 
-        {content?.summary && !isImageCard && !headerImage && (
+        {content?.summary && !isImageCard && (
           <p className="text-xs text-dracula-comment line-clamp-2 mb-2">
             {content.summary}
           </p>
