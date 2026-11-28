@@ -1,3 +1,5 @@
+import typography from '@tailwindcss/typography';
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
@@ -31,10 +33,7 @@ export default {
           purple: '#815CD6',
         },
       },
-      scale: {
-        '102': '1.02',
-      },
-      typography: (theme) => ({
+      typography: {
         invert: {
           css: {
             '--tw-prose-body': '#F8F8F2',
@@ -48,10 +47,8 @@ export default {
             '--tw-prose-bullets': '#FFB86C',
           },
         },
-      }),
+      },
     },
   },
-  plugins: [
-    require('@tailwindcss/typography'),
-  ],
+  plugins: [typography],
 };

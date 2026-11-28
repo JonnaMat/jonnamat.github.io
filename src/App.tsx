@@ -1,7 +1,7 @@
-import { Canvas } from './components/Canvas';
+import { ResearchPage } from "./components/ResearchPage";
 
 function App() {
-  return <Canvas />;
+  return <ResearchPage />;
 }
 
 export default App;

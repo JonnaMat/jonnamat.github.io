@@ -49,16 +49,16 @@ export const articleContent: Record<
     engineering: {
       whatBroke: [
         "Initial k-means ran 6-7 hours on GPU (too many random initializations). Now runs in 10 minutes.",
-        "Unbalanced clusters caused variable latency—different prompts took different time depending on token distribution.",
-        "Heads typically cannot be quantized without severe accuracy loss—we discovered this was possible through the two-stage retrieval process.",
+        "Unbalanced clusters caused variable latency: different prompts took different time depending on token distribution.",
+        "Heads typically cannot be quantized without severe accuracy loss. We discovered this was possible through the two-stage retrieval process.",
       ],
       tradeoffs: [
-        "Fixed 256 probes worked well in practice—dynamic probing didn't show significant benefit but could be prompt-specific.",
-        "Model-level speedup depends on head contribution to total latency—smaller models benefit more (head is larger proportion of total compute).",
+        "Fixed 256 probes worked well in practice. Dynamic probing didn't show significant benefit but could be prompt-specific.",
+        "Model-level speedup depends on head contribution to total latency. Smaller models benefit more because the head is a larger proportion of total compute.",
         "Balanced clusters trade some clustering quality for hardware efficiency and consistent latency.",
       ],
       insight:
-        "For small models, the head is a bottleneck because: (1) it cannot be quantized, (2) vocab size (~128k) is often larger than hidden state (~4k), making it a large matmul. Token prediction is retrieval, not classification—we're finding the most probable token from a corpus, not classifying into 128k classes.",
+        "For small models, the head is a bottleneck because: (1) it cannot be quantized, (2) vocab size (~128k) is often larger than hidden state (~4k), making it a large matmul. Token prediction is retrieval, not classification. We're finding the most probable token from a corpus, not classifying into 128k classes.",
     },
   },
   "how-to-vllm-plugin": {
@@ -120,7 +120,7 @@ export const articleContent: Record<
       "Real-time inference at 15.5ms on TI TDA4VM",
     ],
     quote:
-      "The pruned model achieved a notable reduction in latency—15.5 ms compared to the 46.76 ms of the baseline, which is a 3× speedup.",
+      "The pruned model achieved a notable reduction in latency: 15.5 ms compared to the 46.76 ms of the baseline, which is a 3× speedup.",
   },
   "alpamayo-2-super": {
     hook: "NVIDIA's Alpamayo 2 Super scales the vision-language backbone 4x (8B to 32B) while the action expert stays at 2.3B. An analysis of why capability in autonomous driving lives in scene understanding, not control.",
@@ -183,7 +183,7 @@ export const githubContent: Record<
 > = {
   "embedl-flash-head": {
     description:
-      "Drop-in replacement for the LM head. Up to 2× model-level inference speedup while maintaining accuracy — training-free and hardware-friendly.",
+      "Drop-in replacement for the LM head. Up to 2× model-level inference speedup while maintaining accuracy. Training-free and hardware-friendly.",
     features: [
       "No source patches or custom Docker required",
       "Integrates via vLLM's official plugin entry point",

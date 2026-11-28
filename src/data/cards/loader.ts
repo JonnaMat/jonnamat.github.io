@@ -1,8 +1,11 @@
 import { marked, Renderer } from 'marked';
-import hljs from 'highlight.js';
+import hljs from 'highlight.js/lib/core';
+import python from 'highlight.js/lib/languages/python';
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
 import 'highlight.js/styles/github-dark.css';
+
+hljs.registerLanguage('python', python);
 import flashheadDeepDive from './flashhead-deep-dive.md?raw';
 import howToPruneAttention from './how-to-prune-attention.md?raw';
 import cosmosReason2Report from './cosmos-reason2-report.md?raw';
@@ -42,9 +45,12 @@ const cardRegistry: Record<string, string> = {
 export function loadCard(slug: string): CardContent | null {
   const raw = cardRegistry[slug];
   if (!raw) return null;
-  
+
+  // Markdown files may be checked out with CRLF on Windows.
+  const normalized = raw.replace(/\r\n/g, '\n');
+
   // Parse frontmatter
-  const frontmatterMatch = raw.match(/^---\n([\s\S]*?)\n---/);
+  const frontmatterMatch = normalized.match(/^---\n([\s\S]*?)\n---/);
   if (!frontmatterMatch) return null;
   
   const frontmatterText = frontmatterMatch[1];
@@ -81,7 +87,7 @@ export function loadCard(slug: string): CardContent | null {
     }
   });
   
-  const body = raw.slice(raw.indexOf('---', 3) + 3).trim();
+  const body = normalized.slice(normalized.indexOf('---', 3) + 3).trim();
   
   return {
     frontmatter: frontmatter as unknown as CardFrontmatter,

@@ -75,7 +75,7 @@ So instead of touching parts of attention, you’re compressing the entire repre
 - every head is affected
 - every layer downstream is affected
 
-So it’s powerful—but easy to overdo. Usually this needs:
+So it’s powerful, but easy to overdo. Usually this needs:
 
 - tighter accuracy monitoring
 - retraining or fine-tuning

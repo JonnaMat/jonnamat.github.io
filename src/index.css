@@ -45,41 +45,26 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
 body {
     font-family:
         system-ui,
         -apple-system,
         sans-serif;
-    overflow: hidden;
     background-color: var(--dracula-bg);
     color: var(--dracula-foreground);
 }
 
 @layer components {
-    .card-shadow-drag {
-        box-shadow:
-            0 22px 44px -10px rgba(0, 0, 0, 0.55),
-            0 0 0 1px rgba(248, 248, 242, 0.05),
-            0 0 28px rgba(var(--dracula-comment-rgb), 0.34),
-            0 0 56px rgba(var(--dracula-comment-rgb), 0.2);
-    }
-
-    .card-shadow-hover {
-        box-shadow:
-            0 14px 34px -8px rgba(0, 0, 0, 0.45),
-            0 0 0 1px rgba(248, 248, 242, 0.04),
-            0 0 22px rgba(var(--dracula-comment-rgb), 0.28),
-            0 0 42px rgba(var(--dracula-comment-rgb), 0.16);
-    }
-
-    .card-shadow-base {
-        box-shadow:
-            0 10px 24px -10px rgba(0, 0, 0, 0.4),
-            0 0 0 1px rgba(248, 248, 242, 0.02),
-            0 0 10px rgba(var(--dracula-comment-rgb), 0.05),
-            0 0 18px rgba(var(--dracula-comment-rgb), 0.03);
-    }
-
     .canvas-grid {
         background-image: radial-gradient(
             circle,
@@ -89,17 +74,9 @@ body {
         background-size: 24px 24px;
     }
 
-    .kbd-key {
-        background-color: var(--dracula-bg-light);
-        border: 1px solid var(--dracula-comment);
-        border-radius: 4px;
-        padding: 2px 6px;
-        font-family: monospace;
-        font-size: 0.75rem;
-    }
-
-    .card-surface {
-        @apply absolute cursor-pointer select-none overflow-hidden rounded-xl bg-dracula-bg/90;
+    /* Section rules land on a row of grid dots (bullet-journal style). */
+    .snapped-section {
+        padding-top: calc(2.5rem + var(--rule-offset, 0px));
     }
 
     .modal-overlay {
@@ -147,24 +124,12 @@ body {
         @apply border-b border-dracula-bg-light;
     }
 
-    .surface-divider {
-        @apply border-t border-dracula-bg-light;
-    }
-
     .surface-title {
         @apply font-bold text-dracula-foreground;
     }
 
     .surface-subtle {
         color: rgba(var(--dracula-foreground-rgb), 0.8);
-    }
-
-    .surface-strong-subtle {
-        color: rgba(var(--dracula-foreground-rgb), 0.85);
-    }
-
-    .surface-muted {
-        @apply text-dracula-comment;
     }
 
     .logo-badge {
@@ -191,36 +156,8 @@ body {
         @apply border-dracula-purple/30 bg-dracula-purple/10 text-dracula-purple;
     }
 
-    .icon-panel {
-        @apply flex items-center justify-center backdrop-blur-sm;
-    }
-
-    .icon-panel-yellow {
-        @apply border border-dracula-yellow/30 bg-dracula-yellow/15 text-dracula-yellow;
-    }
-
     .hero-gradient-github {
         @apply bg-gradient-to-br from-dracula-purple to-dracula-pink text-dracula-bg;
-    }
-
-    .action-link {
-        @apply text-xs font-medium transition-colors;
-    }
-
-    .action-link-orange {
-        @apply text-dracula-orange hover:text-dracula-yellow;
-    }
-
-    .action-link-purple {
-        @apply text-dracula-purple hover:text-dracula-pink;
-    }
-
-    .action-link-cyan {
-        @apply text-dracula-cyan hover:text-dracula-green;
-    }
-
-    .action-link-yellow {
-        @apply text-dracula-yellow hover:text-dracula-orange;
     }
 
     .button-primary {
@@ -257,10 +194,6 @@ body {
 
     .engineering-panel {
         @apply rounded-2xl border border-dracula-comment/20 bg-dracula-bg-dark/80 p-5;
-    }
-
-    .engineering-section-title {
-        @apply font-mono;
     }
 
     .code-panel {
@@ -323,88 +256,6 @@ body {
         min-height: 12rem;
     }
 
-    .case-study-cuboid {
-        position: relative;
-        width: min(100%, 22rem);
-        height: 14rem;
-        margin: 1.25rem auto 0;
-        animation: case-study-float 4.4s ease-in-out infinite;
-    }
-
-    .case-study-face {
-        position: absolute;
-        display: grid;
-        gap: 0.18rem;
-    }
-
-    .case-study-face-front {
-        left: 1rem;
-        bottom: 1.1rem;
-        grid-template-columns: repeat(9, 1fr);
-        width: 13.8rem;
-    }
-
-    .case-study-face-top {
-        left: 1rem;
-        top: 1.35rem;
-        grid-template-columns: repeat(9, 1fr);
-        width: 13.8rem;
-        transform: skewX(-42deg);
-        transform-origin: bottom left;
-    }
-
-    .case-study-face-side {
-        right: 1.05rem;
-        bottom: 1.1rem;
-        grid-template-columns: repeat(3, 1fr);
-        width: 4.4rem;
-        transform: skewY(-48deg);
-        transform-origin: bottom left;
-    }
-
-    .case-study-cell {
-        @apply block rounded-[0.18rem] border transition-all duration-500;
-        aspect-ratio: 1 / 1;
-        box-shadow: inset 0 0 0 1px rgba(var(--dracula-foreground-rgb), 0.04);
-    }
-
-    .case-study-cell-active {
-        border-color: rgba(139, 233, 253, 0.45);
-        background: rgba(139, 233, 253, 0.74);
-        box-shadow:
-            inset 0 0 0 1px rgba(40, 42, 54, 0.2),
-            0 0 12px rgba(139, 233, 253, 0.12);
-    }
-
-    .case-study-cell-pruned {
-        border-color: rgba(98, 114, 164, 0.6);
-        background: rgba(10, 11, 16, 0.92);
-    }
-
-    .case-study-axis-label {
-        @apply absolute text-xs tracking-[0.14em] text-dracula-comment;
-    }
-
-    .case-study-axis-x {
-        bottom: 1rem;
-        left: 50%;
-        transform: translateX(-50%);
-    }
-
-    .case-study-axis-y {
-        left: 0.9rem;
-        top: 70%;
-        transform: rotate(-90deg) translateX(-50%);
-        transform-origin: left top;
-    }
-
-    .case-study-axis-z {
-        left: 0.75rem;
-        top: 3rem;
-        transform: rotate(-48deg);
-        transform-origin: left center;
-    }
-
     .case-study-impact {
         @apply text-sm text-dracula-comment;
     }
@@ -423,22 +274,6 @@ body {
 
     .close-button {
         @apply text-2xl text-dracula-comment transition-colors hover:text-dracula-foreground;
-    }
-
-    .media-fade-bottom {
-        @apply absolute inset-0 bg-gradient-to-t from-dracula-bg to-transparent;
-    }
-
-    .media-fade-bottom-soft {
-        @apply absolute inset-0 bg-gradient-to-t from-dracula-bg via-dracula-bg/30 to-transparent;
-    }
-
-    .media-fade-bottom-strong {
-        @apply absolute inset-0 bg-gradient-to-t from-dracula-bg via-dracula-bg/60 to-transparent;
-    }
-
-    .media-fade-top {
-        @apply absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-dracula-bg;
     }
 
     .markdown-body {
@@ -625,28 +460,5 @@ body {
         background: transparent;
         border: none;
         padding: 0;
-    }
-}
-
-@keyframes shimmer {
-    0% {
-        transform: translateX(-100%);
-    }
-    100% {
-        transform: translateX(100%);
-    }
-}
-
-.animate-shimmer {
-    animation: shimmer 2s infinite linear;
-}
-
-@keyframes case-study-float {
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-0.2rem);
     }
 }

@@ -1,6 +1,6 @@
 <div align="center">
   <h1 style="font-size: 28px; margin: 10px 0;">Jonna Matthiesen</h1>
-  <p>Research portfolio showcasing work on LLM inference optimization, edge AI, and model compression.</p>
+  <p>Research portfolio on deep learning model optimization, efficient inference, and edge AI.</p>
   <p>
     <a href="https://jonnamat.github.io/lab/">
       <img alt="Live Demo" src="https://img.shields.io/badge/Live%20Demo-View%20Site-green?style=for-the-badge" />
@@ -27,24 +27,25 @@
 
 ## About
 
-This spatial canvas presents my research and projects on **LLM optimization** and **edge AI**. Move around the canvas to explore different areas of work — papers, blog posts, case studies, and GitHub projects are arranged spatially to show connections and relationships.
+A scrollable research portfolio covering work on **deep learning model optimization**: efficient LLM inference, structured pruning, quantization, hardware-aware deployment, and vision-language-action models. It collects publications, writing and applied work, open-source contributions, talks, and recognition. Entries with local content open an enlarged detail view.
 
-**Explore topics:**
-- LLM Inference Acceleration
-- Edge AI & Model Compression
-- Vision Transformer Optimization
-- vLLM Plugin Development
+## Adding content
 
+All content lives in `src/data/research.ts`. Add an object to the relevant section:
 
-## Tech Stack
+```ts
+{
+  id: "unique-id",
+  kind: "paper", // paper | thesis | writing | case-study | software | talk | award | pr
+  title: "Title",
+  summary: "One-line description.",
+  link: "https://...", // or a local slug such as "flashhead-deep-dive"
+  date: "18 Nov 2026", // optional label, e.g. "18 Nov 2026" or "Case study"
+  repo: "owner/name", // optional, shown next to the date
+}
+```
 
-| Technology                                    | Purpose                      |
-|-----------------------------------------------|------------------------------|
-| [React](https://react.dev/)                   | UI framework                 |
-| [Zustand](https://zustand-demo.pmnd.rs/)      | Lightweight state management |
-| [Tailwind CSS](https://tailwindcss.com/)      | Utility-first styling        |
-| [Vite](https://vitejs.dev/)                   | Fast build tool              |
-| [TypeScript](https://www.typescriptlang.org/) | Type safety                  |
+Use `external: true` to link straight out instead of opening a detail view (as the pull-request entries do). Put extra entries in a section's optional `expands` array to show them behind labelled expanders, for example `{ label: "Projects", entries: [...] }`. Keep dated lists in descending order by hand. Adding a new section to `sections` automatically adds a navigation link. Local detail pages are markdown files in `src/data/cards/`.
 
 ## Development
 

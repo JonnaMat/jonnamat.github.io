@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { useCanvasStore } from "../store/canvasStore";
+import { useResearchStore } from "../store/researchStore";
 import {
   articleContent,
   githubContent,
@@ -275,8 +275,8 @@ function AnimatedNumber({
 }
 
 export function PreviewModal() {
-  const previewCard = useCanvasStore((s) => s.previewCard);
-  const closePreview = useCanvasStore((s) => s.closePreview);
+  const previewCard = useResearchStore((s) => s.previewCard);
+  const closePreview = useResearchStore((s) => s.closePreview);
   const overlayRef = useRef<HTMLDivElement>(null);
   const [stats, setStats] = useState<GitHubStats | null>(null);
   const [modelStats, setModelStats] = useState<
@@ -613,11 +613,11 @@ export function PreviewModal() {
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {paperDetails.related.slice(0, 3).map((relatedSlug) => {
-                    let relatedCard = useCanvasStore
+                    let relatedCard = useResearchStore
                       .getState()
                       .cards.find((c) => c.link === relatedSlug);
                     if (!relatedCard) {
-                      relatedCard = useCanvasStore
+                      relatedCard = useResearchStore
                         .getState()
                         .cards.find((c) => 
                           c.link.endsWith(relatedSlug) || 
@@ -631,7 +631,7 @@ export function PreviewModal() {
                         <button
                           key={relatedSlug}
                           onClick={() =>
-                            useCanvasStore
+                            useResearchStore
                               .getState()
                               .navigateToCard(relatedCard.id)
                           }
@@ -671,7 +671,7 @@ export function PreviewModal() {
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {ghContent.related.slice(0, 3).map((relatedSlug) => {
-                    let relatedCard = useCanvasStore
+                    let relatedCard = useResearchStore
                       .getState()
                       .cards.find((c) => c.link === relatedSlug);
                     if (!relatedCard) {
@@ -679,13 +679,13 @@ export function PreviewModal() {
                         k === relatedSlug || k.replace(/-/g, '') === relatedSlug.replace(/-/g, '')
                       );
                       if (cardLinkKey) {
-                        relatedCard = useCanvasStore
+                        relatedCard = useResearchStore
                           .getState()
                           .cards.find((c) => c.link.includes(cardLinkKey) || c.link.includes(cardLinkKey.replace(/-/g, '')));
                       }
                     }
                     if (!relatedCard) {
-                      relatedCard = useCanvasStore
+                      relatedCard = useResearchStore
                         .getState()
                         .cards.find((c) => 
                           c.link.endsWith(relatedSlug) || 
@@ -699,7 +699,7 @@ export function PreviewModal() {
                         <button
                           key={relatedSlug}
                           onClick={() =>
-                            useCanvasStore
+                            useResearchStore
                               .getState()
                               .navigateToCard(relatedCard.id)
                           }
@@ -857,7 +857,7 @@ export function PreviewModal() {
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {content.related.slice(0, 3).map((relatedSlug) => {
-                    let relatedCard = useCanvasStore
+                    let relatedCard = useResearchStore
                       .getState()
                       .cards.find((c) => c.link === relatedSlug);
                     if (!relatedCard) {
@@ -865,13 +865,13 @@ export function PreviewModal() {
                         k === relatedSlug || k.replace(/-/g, '') === relatedSlug.replace(/-/g, '')
                       );
                       if (cardLinkKey) {
-                        relatedCard = useCanvasStore
+                        relatedCard = useResearchStore
                           .getState()
                           .cards.find((c) => c.link.includes(cardLinkKey) || c.link.includes(cardLinkKey.replace(/-/g, '')));
                       }
                     }
                     if (!relatedCard) {
-                      relatedCard = useCanvasStore
+                      relatedCard = useResearchStore
                         .getState()
                         .cards.find((c) => 
                           c.link.endsWith(relatedSlug) || 
@@ -885,7 +885,7 @@ export function PreviewModal() {
                         <button
                           key={relatedSlug}
                           onClick={() =>
-                            useCanvasStore
+                            useResearchStore
                               .getState()
                               .navigateToCard(relatedCard.id)
                           }
@@ -979,11 +979,11 @@ export function PreviewModal() {
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {paperDetails.related.slice(0, 3).map((relatedSlug) => {
-                    let relatedCard = useCanvasStore
+                    let relatedCard = useResearchStore
                       .getState()
                       .cards.find((c) => c.link === relatedSlug);
                     if (!relatedCard) {
-                      relatedCard = useCanvasStore
+                      relatedCard = useResearchStore
                         .getState()
                         .cards.find((c) => 
                           c.link.endsWith(relatedSlug) || 
@@ -997,7 +997,7 @@ export function PreviewModal() {
                         <button
                           key={relatedSlug}
                           onClick={() =>
-                            useCanvasStore
+                            useResearchStore
                               .getState()
                               .navigateToCard(relatedCard.id)
                           }
@@ -1237,11 +1237,11 @@ export function PreviewModal() {
                   </h4>
                   <div className="flex flex-wrap gap-2">
                     {paperDetails.related.slice(0, 3).map((relatedSlug) => {
-                      let relatedCard = useCanvasStore
+                      let relatedCard = useResearchStore
                         .getState()
                         .cards.find((c) => c.link === relatedSlug);
                       if (!relatedCard) {
-                        relatedCard = useCanvasStore
+                        relatedCard = useResearchStore
                           .getState()
                           .cards.find((c) => 
                             c.link.endsWith(relatedSlug) || 
@@ -1255,7 +1255,7 @@ export function PreviewModal() {
                           <button
                             key={relatedSlug}
                             onClick={() =>
-                              useCanvasStore
+                              useResearchStore
                                 .getState()
                                 .navigateToCard(relatedCard.id)
                             }
@@ -1289,11 +1289,11 @@ export function PreviewModal() {
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {paperDetails.related.slice(0, 3).map((relatedSlug) => {
-                    let relatedCard = useCanvasStore
+                    let relatedCard = useResearchStore
                       .getState()
                       .cards.find((c) => c.link === relatedSlug);
                     if (!relatedCard) {
-                      relatedCard = useCanvasStore
+                      relatedCard = useResearchStore
                         .getState()
                         .cards.find((c) => 
                           c.link.endsWith(relatedSlug) || 
@@ -1307,7 +1307,7 @@ export function PreviewModal() {
                         <button
                           key={relatedSlug}
                           onClick={() =>
-                            useCanvasStore
+                            useResearchStore
                               .getState()
                               .navigateToCard(relatedCard.id)
                           }
@@ -1355,7 +1355,7 @@ export function PreviewModal() {
               </h4>
               <div className="flex flex-wrap gap-2">
                 {related.slice(0, 3).map((relatedSlug) => {
-                  let relatedCard = useCanvasStore
+                  let relatedCard = useResearchStore
                     .getState()
                     .cards.find((c) => c.link === relatedSlug);
                   if (!relatedCard) {
@@ -1363,13 +1363,13 @@ export function PreviewModal() {
                       k === relatedSlug || k.replace(/-/g, '') === relatedSlug.replace(/-/g, '')
                     );
                     if (cardLinkKey) {
-                      relatedCard = useCanvasStore
+                      relatedCard = useResearchStore
                         .getState()
                         .cards.find((c) => c.link.includes(cardLinkKey) || c.link.includes(cardLinkKey.replace(/-/g, '')));
                     }
                   }
                   if (!relatedCard) {
-                    relatedCard = useCanvasStore
+                    relatedCard = useResearchStore
                       .getState()
                       .cards.find((c) => c.link === relatedSlug || c.link.endsWith(relatedSlug));
                   }
@@ -1378,7 +1378,7 @@ export function PreviewModal() {
                       <button
                         key={relatedSlug}
                         onClick={() =>
-                          useCanvasStore
+                          useResearchStore
                             .getState()
                             .navigateToCard(relatedCard.id)
                         }
@@ -1412,11 +1412,11 @@ export function PreviewModal() {
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {paperDetails.related.slice(0, 3).map((relatedSlug) => {
-                    let relatedCard = useCanvasStore
+                    let relatedCard = useResearchStore
                       .getState()
                       .cards.find((c) => c.link === relatedSlug);
                     if (!relatedCard) {
-                      relatedCard = useCanvasStore
+                      relatedCard = useResearchStore
                         .getState()
                         .cards.find((c) => 
                           c.link.endsWith(relatedSlug) || 
@@ -1430,7 +1430,7 @@ export function PreviewModal() {
                         <button
                           key={relatedSlug}
                           onClick={() =>
-                            useCanvasStore
+                            useResearchStore
                               .getState()
                               .navigateToCard(relatedCard.id)
                           }

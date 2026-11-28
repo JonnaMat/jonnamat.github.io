@@ -6,10 +6,10 @@ imageAlt: "FlashHead two-stage retrieval flow diagram"
 kind: "deep-dive"
 hook: "How the classification head is a bottleneck for small models and how we fixed it."
 keyPoints:
-  - "The LM classification head is a bottleneck for small models—it can't be quantized and vocab size often exceeds hidden dimension"
+  - "The LM classification head is a bottleneck for small models. It can't be quantized and vocab size often exceeds hidden dimension"
   - "Balanced clusters give consistent latency regardless of prompt, at the cost of some clustering quality"
   - "Selective quantization on the first matmul was an accidental discovery from a whiteboard discussion"
-  - "Fixed 256 probes perform well—we tried dynamic but didn't see significant improvement"
+  - "Fixed 256 probes perform well. We tried dynamic but didn't see significant improvement"
 related: ["https://github.com/embedl/flash-head", "2603.14591", "cosmos-reason2-report"]
 ---
 
