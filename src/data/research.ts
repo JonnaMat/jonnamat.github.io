@@ -124,6 +124,7 @@ export const sections: Section[] = [
           "Reframes next-token prediction as retrieval. A training-free replacement for the language-model head, with up to 1.75× end-to-end inference speedup on Llama-3.2, Gemma-3, and Qwen-3.",
         link: "https://arxiv.org/abs/2603.14591",
         date: "2026",
+        external: true,
         authors: [
           "Wilhelm Tranheden",
           "Shahnawaz Ahmed",
@@ -141,6 +142,7 @@ export const sections: Section[] = [
           "Studies how structured pruning changes the learning-rate and weight-decay landscape in ResNet and MobileNet models. Finds that pruning does not significantly shift the optimal hyperparameters.",
         link: "https://hdl.handle.net/2077/78958",
         date: "Master's thesis",
+        external: true,
       },
     ],
   },
@@ -157,6 +159,7 @@ export const sections: Section[] = [
           "NVIDIA scaled the vision-language backbone 4× while keeping the action expert at 2.3B. Scene understanding, not control, appears to be the bottleneck.",
         link: "https://hfviewer.com/blog/alpamayo-2-super",
         date: "6 Aug 2026",
+        external: true,
       },
       {
         id: "pi05-strix-halo",
@@ -173,8 +176,9 @@ export const sections: Section[] = [
         title: "Cosmos-Reason2: On-Device Inference Report",
         summary:
           "Running Cosmos-Reason2 on Jetson Orin Nano. Mixed-precision quantization takes the model from out-of-memory to running with near-zero accuracy loss.",
-        link: "cosmos-reason2-report",
+        link: "https://huggingface.co/blog/JonnaMat/cosmos-reason2-report",
         date: "17 Apr 2026",
+        external: true,
       },
       {
         id: "flashhead-notes",
@@ -207,6 +211,7 @@ export const sections: Section[] = [
               "A practical guide to vLLM's general_plugins entry point, covering architecture registration, monkey-patching internals, and the FlashHead integration.",
             link: "https://huggingface.co/blog/JonnaMat/how-to-vllm-plugin",
             date: "10 Apr 2026",
+            external: true,
           },
           {
             id: "flashhead-blog",
@@ -216,6 +221,7 @@ export const sections: Section[] = [
               "A practitioner's introduction to FlashHead: why the LM head is a bottleneck for small models, how the retrieval pipeline works, and what it delivers in vLLM.",
             link: "https://huggingface.co/blog/JonnaMat/flashhead",
             date: "11 Mar 2026",
+            external: true,
           },
           {
             id: "semantic-segmentation-tda4vm",

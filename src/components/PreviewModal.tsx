@@ -299,7 +299,6 @@ export function PreviewModal() {
   const markdownSlugs = [
     "flashhead-deep-dive",
     "how-to-prune-attention",
-    "cosmos-reason2-report",
     "cross-entropy-loss",
     "pi05-strix-halo",
   ];

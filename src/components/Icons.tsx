@@ -16,6 +16,12 @@ export const LinkedInIcon = ({ className = 'w-5 h-5' }: { className?: string }) 
   </svg>
 );
 
+export const GoogleScholarIcon = ({ className = 'w-5 h-5' }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v3.5c0 1.66 3.13 3.32 7 3.32s7-1.66 7-3.32v-3.5L12 16.7 5 13.18z" />
+  </svg>
+);
+
 export const CheckIcon = ({ className = 'w-5 h-5' }: { className?: string }) => (
   <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />

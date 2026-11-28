@@ -14,8 +14,8 @@ import {
 } from "../data/research";
 import { useResearchStore } from "../store/researchStore";
 import {
-  ArxivIcon,
   GitHubIcon,
+  GoogleScholarIcon,
   HuggingFaceLogoIcon,
   LinkedInIcon,
 } from "./Icons";
@@ -55,9 +55,9 @@ const profiles: SocialProfile[] = [
     icon: HuggingFaceLogoIcon,
   },
   {
-    label: "arXiv",
-    href: "https://arxiv.org/abs/2603.14591",
-    icon: ArxivIcon,
+    label: "Google Scholar",
+    href: "https://scholar.google.com/citations?user=K-6i1bQAAAAJ&hl=en",
+    icon: GoogleScholarIcon,
   },
 ];
 

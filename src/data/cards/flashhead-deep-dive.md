@@ -10,7 +10,7 @@ keyPoints:
   - "Balanced clusters give consistent latency regardless of prompt, at the cost of some clustering quality"
   - "Selective quantization on the first matmul was an accidental discovery from a whiteboard discussion"
   - "Fixed 256 probes perform well. We tried dynamic but didn't see significant improvement"
-related: ["https://github.com/embedl/flash-head", "2603.14591", "cosmos-reason2-report"]
+related: ["https://github.com/embedl/flash-head", "https://arxiv.org/abs/2603.14591"]
 ---
 
 # FlashHead: Research Notes

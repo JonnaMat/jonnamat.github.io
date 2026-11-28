@@ -21,69 +21,6 @@ export const articleContent: Record<
     };
   }
 > = {
-  "2603.14591": {
-    hook: "FlashHead reframes token prediction as a retrieval problem, achieving up to 1.75× model-level inference speedup while maintaining accuracy.",
-    quote:
-      "Generating the next token is not a dense matrix multiplication problem; it is a retrieval problem.",
-    tags: ["LLM Optimization", "Inference", "Information Retrieval"],
-    authors: [
-      "Wilhelm Tranheden",
-      "Shahnawaz Ahmed",
-      "Devdatt Dubhashi",
-      "Jonna Matthiesen",
-      "Hannes von Essen",
-    ],
-    subjects: [
-      "Machine Learning (cs.LG)",
-      "Artificial Intelligence (cs.AI)",
-      "Information Retrieval (cs.IR)",
-    ],
-    published: "Submitted on 15 Mar 2026",
-    keyPoints: [
-      "Training-free drop-in replacement for dense classification head",
-      "Balanced clustering for hardware-efficient vocabulary partitioning",
-      "Multi-probe retrieval enabling thousands of clusters in parallel",
-      "Selective quantization for effective low-bit computation",
-      "1.75× speedup on Llama-3.2, Gemma-3, and Qwen-3",
-    ],
-    engineering: {
-      whatBroke: [
-        "Initial k-means ran 6-7 hours on GPU (too many random initializations). Now runs in 10 minutes.",
-        "Unbalanced clusters caused variable latency: different prompts took different time depending on token distribution.",
-        "Heads typically cannot be quantized without severe accuracy loss. We discovered this was possible through the two-stage retrieval process.",
-      ],
-      tradeoffs: [
-        "Fixed 256 probes worked well in practice. Dynamic probing didn't show significant benefit but could be prompt-specific.",
-        "Model-level speedup depends on head contribution to total latency. Smaller models benefit more because the head is a larger proportion of total compute.",
-        "Balanced clusters trade some clustering quality for hardware efficiency and consistent latency.",
-      ],
-      insight:
-        "For small models, the head is a bottleneck because: (1) it cannot be quantized, (2) vocab size (~128k) is often larger than hidden state (~4k), making it a large matmul. Token prediction is retrieval, not classification. We're finding the most probable token from a corpus, not classifying into 128k classes.",
-    },
-  },
-  "how-to-vllm-plugin": {
-    hook: "A practical guide to building vLLM plugins using the general_plugins entry point. Covers architecture registration, monkey-patching internals, and real-world examples from FlashHead.",
-    quote: '"Just pip install and run" was a distant dream.',
-    tags: ["vLLM", "Python", "Plugin System"],
-    related: ["https://github.com/embedl/flash-head"],
-    keyPoints: [
-      "Architecture registration via vllm.general_plugins",
-      "Monkey-patching without source changes",
-      "Real-world example with FlashHead",
-    ],
-  },
-  flashhead: {
-    hook: "FlashHead reframes token prediction as a retrieval problem. Achieves up to 4.85× speedup on the classification head alone, without retraining.",
-    quote:
-      "Generating the next token is not a dense matrix multiplication problem; it is a retrieval problem.",
-    tags: ["LLM Optimization", "Inference", "Edge AI"],
-    related: ["2603.14591", "flashhead-deep-dive"],
-    keyPoints: [
-      "Two-stage retrieval pipeline",
-      "Training-free deployment",
-      "Works with vLLM out of the box",
-    ],
-  },
   "optimizing-vision-transformers-for-peak-performance-on-nvidia-jetson-agx-orinvidia-jetson-agx-orin":
     {
       kind: "case-study",
@@ -121,19 +58,6 @@ export const articleContent: Record<
     ],
     quote:
       "The pruned model achieved a notable reduction in latency: 15.5 ms compared to the 46.76 ms of the baseline, which is a 3× speedup.",
-  },
-  "alpamayo-2-super": {
-    hook: "NVIDIA's Alpamayo 2 Super scales the vision-language backbone 4x (8B to 32B) while the action expert stays at 2.3B. An analysis of why capability in autonomous driving lives in scene understanding, not control.",
-    quote:
-      "A parameter added to the backbone pays out across the entire task surface.",
-    tags: ["Autonomous Driving", "VLA", "Scaling"],
-    ctaLabel: "Read the blog post",
-    keyPoints: [
-      "8B → 32B, an unmodified Qwen3-VL-32B inherited through Cosmos 3 Super",
-      "2.3B → 2.3B, deeper and narrower, its attention pinned to the backbone's KV geometry",
-      "Understanding benchmarks moved most: AlpaSim 0.81 → 1.50, LingoQA 74.2 → 79.2",
-      "Positioned for the cloud by NVIDIA's own model card, and shaped like a teacher for distillation",
-    ],
   },
   "4347835": {
     kind: "award",
@@ -191,7 +115,11 @@ export const githubContent: Record<
       "Quantized model support out of the box",
     ],
     installCommand: "pip install flash-head",
-    related: ["2603.14591", "flashhead-deep-dive", "how-to-vllm-plugin"],
+    related: [
+      "https://arxiv.org/abs/2603.14591",
+      "flashhead-deep-dive",
+      "https://huggingface.co/blog/JonnaMat/how-to-vllm-plugin",
+    ],
   },
   "JonnaMat-huggingface-slack-app": {
     description:
