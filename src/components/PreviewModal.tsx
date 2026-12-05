@@ -301,6 +301,7 @@ export function PreviewModal() {
     "how-to-prune-attention",
     "cross-entropy-loss",
     "pi05-strix-halo",
+    "opencode-on-android",
   ];
   const [markdownContent, setMarkdownContent] = useState<ReturnType<
     typeof loadCard
