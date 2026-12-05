@@ -1,15 +1,20 @@
 import { marked, Renderer } from 'marked';
 import hljs from 'highlight.js/lib/core';
 import python from 'highlight.js/lib/languages/python';
+import bash from 'highlight.js/lib/languages/bash';
+import plaintext from 'highlight.js/lib/languages/plaintext';
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
 import 'highlight.js/styles/github-dark.css';
 
 hljs.registerLanguage('python', python);
+hljs.registerLanguage('bash', bash);
+hljs.registerLanguage('plaintext', plaintext);
 import flashheadDeepDive from './flashhead-deep-dive.md?raw';
 import howToPruneAttention from './how-to-prune-attention.md?raw';
 import crossEntropyLoss from './cross-entropy-loss.md?raw';
 import pi05StrixHalo from './pi05-strix-halo.md?raw';
+import opencodeOnAndroid from './opencode-on-android.md?raw';
 
 export interface CardFrontmatter {
   title: string;
@@ -38,6 +43,7 @@ const cardRegistry: Record<string, string> = {
   'how-to-prune-attention': howToPruneAttention,
   'cross-entropy-loss': crossEntropyLoss,
   'pi05-strix-halo': pi05StrixHalo,
+  'opencode-on-android': opencodeOnAndroid,
 };
 
 export function loadCard(slug: string): CardContent | null {

@@ -152,6 +152,15 @@ export const sections: Section[] = [
     navLabel: "Writing & applied",
     entries: [
       {
+        id: "opencode-on-android",
+        kind: "writing",
+        title: "OpenCode on Android: A Complete Phone-Only Setup",
+        summary:
+          "Setup guide for the Android client, the community Termux build, GitHub auth, and local pairing.",
+        link: "opencode-on-android",
+        date: "5 Dec 2026",
+      },
+      {
         id: "alpamayo-2-super",
         kind: "writing",
         title: "Alpamayo 2 Super: The Expert That Didn't Grow",
