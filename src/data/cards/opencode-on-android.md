@@ -1,5 +1,5 @@
 ---
-title: "OpenCode on Android: A Complete Phone-Only Setup"
+title: "How to Run OpenCode on Android Without a PC"
 tags: ["OpenCode", "Android", "Termux", "Tooling"]
 kind: "blog"
 hook: "Run OpenCode on Android with Termux as the server and the Android app as the client."
