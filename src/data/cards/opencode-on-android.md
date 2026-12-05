@@ -16,7 +16,7 @@ keyPoints: ["The app is the client; Termux runs the server", "The Termux build i
 
 ## 1. Install the app
 
-Install OpenCode from [Google Play](https://play.google.com/store/apps/details?id=ai.opencode.mobilecode), or download the APK from the [GitHub releases](https://github.com/anomalyco/opencode-android/releases/latest).
+Install OpenCode from [Google Play](https://play.google.com/store/apps/details?id=ai.opencode.mobilecode).
 
 ## 2. Set up Termux
 
