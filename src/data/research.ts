@@ -260,7 +260,7 @@ export const sections: Section[] = [
     title: "Open source contribution",
     navLabel: "Open source",
     intro:
-      "Selected pull requests. Expand below for projects and more contributions.",
+      "Selected pull requests. Projects and more contributions are included below.",
     entries: [
       {
         id: "pr-ml-planner-road-border-prefilter",
@@ -563,3 +563,20 @@ export const allEntries = sections.flatMap((section) => [
   ...section.entries,
   ...(section.expands ?? []).flatMap((group) => group.entries),
 ]);
+
+/** Entries that open a local detail page instead of linking out. */
+export const routableEntries = allEntries.filter((entry) => !entry.external);
+
+/**
+ * Readable path segment for a detail page. Local cards use their markdown
+ * slug; cards whose content was registered by URL use their stable id.
+ */
+export function cardSlug(entry: Entry): string {
+  return entry.link.includes("://") ? entry.id : entry.link;
+}
+
+export function findEntryByCardSlug(slug: string): Entry | undefined {
+  return routableEntries.find(
+    (entry) => cardSlug(entry) === slug || entry.id === slug,
+  );
+}

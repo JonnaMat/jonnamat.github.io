@@ -2,7 +2,7 @@
   <h1 style="font-size: 28px; margin: 10px 0;">Jonna Matthiesen</h1>
   <p>Model- and system-level deep learning optimization</p>
   <p>
-    <a href="https://jonnamat.github.io/lab/">
+    <a href="https://jonnamat.github.io/">
       <img alt="Live Demo" src="https://img.shields.io/badge/Live%20Demo-View%20Site-green?style=for-the-badge" />
     </a>
   </p>
@@ -10,7 +10,7 @@
 
 ## About
 
-A scrollable research portfolio covering work on **deep learning model optimization**: efficient LLM inference, structured pruning, quantization, hardware-aware deployment, and vision-language-action models. It collects publications, writing and applied work, open-source contributions, talks, and recognition. Entries with local content open an enlarged detail view.
+A scrollable research portfolio covering work on **deep learning model optimization**: efficient LLM inference, structured pruning, quantization, hardware-aware deployment, and vision-language-action models. It collects publications, writing and applied work, open-source contributions, talks, and recognition. Entries with local content open in the detail view at a clean path such as `/cards/flashhead-deep-dive/`; entries marked `external: true` link straight out. Every route is statically prerendered with page metadata, JSON-LD, and a sitemap for search engines.
 
 ## Adding content
 
@@ -42,3 +42,5 @@ npm run dev
 ```bash
 npm run build
 ```
+
+`npm run build` typechecks, builds the client and an SSR bundle, then prerenders `/`, every `/cards/<slug>/` page, `404.html`, and `sitemap.xml`. Run `npm run preview` to inspect the static output.

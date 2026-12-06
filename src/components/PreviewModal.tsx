@@ -15,8 +15,8 @@ import {
   CheckIcon,
   ArxivIcon,
   PaperIcon,
+  HuggingFaceLogoIcon,
 } from "./Icons";
-import hfLogo from "../assets/hf-logo.svg";
 import headsSvg from "../assets/heads.svg";
 import channelsPerHeadSvg from "../assets/channels_per_head.svg";
 import embeddingSizeSvg from "../assets/embedding_size.svg";
@@ -25,6 +25,17 @@ interface GitHubStats {
   stars: number;
   forks: number;
   language: string;
+}
+
+function BackLink() {
+  return (
+    <a
+      href="/"
+      className="mb-4 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-dracula-comment transition-colors hover:text-dracula-cyan"
+    >
+      <span aria-hidden="true">←</span> All work
+    </a>
+  );
 }
 
 type PruningMode = "heads" | "channels" | "embedding";
@@ -69,6 +80,11 @@ const pruningContent: Record<
 function TransformerPruningExplorer() {
   const [activeMode, setActiveMode] = useState<PruningMode>("heads");
   const [isAutoCycling, setIsAutoCycling] = useState(true);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     if (!isAutoCycling) return;
@@ -86,6 +102,9 @@ function TransformerPruningExplorer() {
   }, [isAutoCycling]);
 
   const current = pruningContent[activeMode];
+
+  // The diagrams use build-time asset URLs, so keep them client-only.
+  if (!mounted) return null;
 
   return (
     <section className="case-study-panel mb-6">
@@ -303,13 +322,12 @@ export function PreviewModal() {
     "pi05-strix-halo",
     "opencode-on-android",
   ];
-  const [markdownContent, setMarkdownContent] = useState<ReturnType<
-    typeof loadCard
-  > | null>(null);
   const markdownRef = useRef<HTMLDivElement>(null);
   const [cadenceHost, setCadenceHost] = useState<HTMLElement | null>(null);
   const isDeepDive = previewCard?.cardType === "deep-dive";
   const hasMarkdownContent = markdownSlugs.includes(slug);
+  // Loaded synchronously so static prerendering includes the full article.
+  const markdownContent = hasMarkdownContent ? loadCard(slug) : null;
 
   const content = hasMarkdownContent
     ? (markdownContent?.frontmatter as
@@ -326,15 +344,6 @@ export function PreviewModal() {
 
   useEffect(() => {
     if (!hasMarkdownContent) {
-      setMarkdownContent(null);
-      return;
-    }
-    const card = loadCard(slug);
-    setMarkdownContent(card);
-  }, [slug, hasMarkdownContent]);
-
-  useEffect(() => {
-    if (!markdownContent) {
       setCadenceHost(null);
       return;
     }
@@ -342,7 +351,7 @@ export function PreviewModal() {
       (markdownRef.current?.querySelector("#pi05-cadence") as HTMLElement) ??
         null,
     );
-  }, [markdownContent]);
+  }, [slug, hasMarkdownContent]);
 
   const paperDetails = hasMarkdownContent ? null : paperContent[slug];
   const ghContent = hasMarkdownContent ? null : githubContent[ghSlug];
@@ -435,6 +444,7 @@ export function PreviewModal() {
       >
         <div className="modal-surface modal-surface-github">
           <div className="p-6 modal-scrollable">
+            <BackLink />
             <div className="flex items-center gap-4 mb-6">
               <div className="hero-gradient-github w-16 h-16 rounded-xl flex items-center justify-center shrink-0 shadow-lg shadow-dracula-purple/30">
                 <GitHubIcon className="w-9 h-9 text-dracula-bg" />
@@ -508,11 +518,7 @@ export function PreviewModal() {
               <div className="mb-6">
                 <div className="bg-dracula-bg-dark rounded-xl p-4 ">
                   <div className="flex items-start gap-3 relative z-10">
-                    <img
-                      src={hfLogo}
-                      alt=""
-                      className="w-10 h-10 rounded-full mt-1"
-                    />
+                    <HuggingFaceLogoIcon className="w-10 h-10 mt-1 shrink-0" />
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1">
                         <span className="text-dracula-foreground font-medium text-sm">
@@ -759,6 +765,9 @@ export function PreviewModal() {
         onClick={handleOverlayClick}
       >
         <div className="relative w-full max-w-5xl h-full flex items-center justify-center">
+          <div className="absolute left-4 top-4 z-10 rounded-lg bg-dracula-bg-dark/80 px-3 py-2">
+            <BackLink />
+          </div>
           <iframe
             src={embedUrl}
             title={previewCard?.title}
@@ -783,6 +792,7 @@ export function PreviewModal() {
       >
         <div className="modal-surface modal-surface-paper flex">
           <div className="p-6 modal-header-divider modal-scrollable-paper">
+            <BackLink />
             <div className="flex items-start justify-between gap-4 mb-4">
               <div className="flex items-center gap-4">
                 <div className="logo-badge w-14 h-14 rounded-xl">
@@ -935,6 +945,7 @@ export function PreviewModal() {
       >
         <div className="modal-surface modal-surface-paper flex">
           <div className="p-6 modal-header-divider modal-scrollable-paper">
+            <BackLink />
             <div className="flex items-start justify-between gap-4 mb-4">
               <div className="flex items-center gap-4">
                 <div className="logo-badge w-14 h-14 rounded-xl">
@@ -1108,6 +1119,7 @@ export function PreviewModal() {
     >
       <div className={articleModalClass}>
         <div className="p-6 modal-scrollable">
+          <BackLink />
           <div className="flex items-start justify-between gap-4 mb-6">
             <div>
               <div className="flex flex-wrap gap-2 mb-2">

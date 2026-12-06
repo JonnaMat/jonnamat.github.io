@@ -1,30 +1,21 @@
+import { useEffect, useRef, type ComponentType } from "react";
 import {
-  lazy,
-  Suspense,
-  useEffect,
-  useRef,
-  type ComponentType,
-} from "react";
-import {
+  cardSlug,
   entryKindLabel,
   Entry,
   heroInterests,
   heroSummary,
   sections,
 } from "../data/research";
+import { cardPath } from "../router";
 import { useResearchStore } from "../store/researchStore";
+import { PreviewModal } from "./PreviewModal";
 import {
   GitHubIcon,
   GoogleScholarIcon,
   HuggingFaceLogoIcon,
   LinkedInIcon,
 } from "./Icons";
-
-const PreviewModal = lazy(() =>
-  import("./PreviewModal").then((module) => ({
-    default: module.PreviewModal,
-  })),
-);
 
 // Navigation is derived from the data, so adding a section adds a nav link.
 const navItems = sections.map((section) => ({
@@ -109,13 +100,25 @@ function EntryRow({ entry }: { entry: Entry }) {
               {entry.title} <span aria-hidden="true">↗</span>
             </a>
           ) : (
-            <button
-              type="button"
-              onClick={() => navigateToCard(entry.id)}
+            <a
+              href={cardPath(cardSlug(entry))}
+              onClick={(event) => {
+                if (
+                  event.button !== 0 ||
+                  event.metaKey ||
+                  event.ctrlKey ||
+                  event.shiftKey ||
+                  event.altKey
+                ) {
+                  return;
+                }
+                event.preventDefault();
+                navigateToCard(entry.id);
+              }}
               className="text-left transition-colors hover:text-dracula-cyan"
             >
               {entry.title}
-            </button>
+            </a>
           )}
         </h3>
 
@@ -136,16 +139,9 @@ function EntryRow({ entry }: { entry: Entry }) {
 }
 
 export function ResearchPage() {
-  const openPreviewFromUrl = useResearchStore(
-    (state) => state.openPreviewFromUrl,
-  );
   const previewCard = useResearchStore((state) => state.previewCard);
   const pageRef = useRef<HTMLDivElement>(null);
   const mainRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    openPreviewFromUrl();
-  }, [openPreviewFromUrl]);
 
   // Snap each section rule to the nearest row of grid dots.
   useEffect(() => {
@@ -303,6 +299,7 @@ export function ResearchPage() {
                 group.entries.length > 0 && (
                   <details
                     key={group.label}
+                    open
                     className="group mt-2 border-t border-dracula-selection/40 pt-4"
                   >
                     <summary className="cursor-pointer list-none font-mono text-[11px] uppercase tracking-[0.12em] text-dracula-cyan transition-colors hover:text-dracula-green [&::-webkit-details-marker]:hidden">
@@ -351,19 +348,7 @@ export function ResearchPage() {
         </div>
       </footer>
 
-      {previewCard && (
-        <Suspense
-          fallback={
-            <div className="modal-overlay">
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-dracula-comment">
-                Loading
-              </p>
-            </div>
-          }
-        >
-          <PreviewModal />
-        </Suspense>
-      )}
+      {previewCard && <PreviewModal />}
     </div>
   );
 }

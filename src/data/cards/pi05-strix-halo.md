@@ -11,8 +11,8 @@ ctaLabel2: "AMD Kria AI"
 
 # Robot Reasoning Under 100 ms
 
-<video autoplay muted loop playsinline poster="pi05/side-by-side-poster.jpg" style="width:100%;border-radius:12px;">
-  <source src="pi05/side-by-side.mp4" type="video/mp4">
+<video autoplay muted loop playsinline poster="/pi05/side-by-side-poster.jpg" style="width:100%;border-radius:12px;">
+  <source src="/pi05/side-by-side.mp4" type="video/mp4">
 </video>
 
 *Baseline π0.5 and our optimized deployment on the same task: same instruction, same scene, same model family. The optimized policy finishes first and more accurately.*
@@ -76,15 +76,15 @@ This project was a first for me in several ways: the first vision-language-actio
   </g>
   <foreignObject x="48" y="322" width="110" height="92">
     <div style="width:110px;height:92px;border-radius:10px;overflow:hidden;border:2px solid #FFFFFF;box-shadow:0 1px 4px rgba(0,0,0,0.18);background:#EFEDE0;">
-      <video autoplay muted loop playsinline poster="pi05/camera-front-poster.jpg" style="width:100%;height:100%;object-fit:cover;display:block;margin:0;border-radius:0;">
-        <source src="pi05/camera-front.mp4" type="video/mp4">
+      <video autoplay muted loop playsinline poster="/pi05/camera-front-poster.jpg" style="width:100%;height:100%;object-fit:cover;display:block;margin:0;border-radius:0;">
+        <source src="/pi05/camera-front.mp4" type="video/mp4">
       </video>
     </div>
   </foreignObject>
   <foreignObject x="178" y="322" width="110" height="92">
     <div style="width:110px;height:92px;border-radius:10px;overflow:hidden;border:2px solid #FFFFFF;box-shadow:0 1px 4px rgba(0,0,0,0.18);background:#EFEDE0;">
-      <video autoplay muted loop playsinline poster="pi05/camera-above-poster.jpg" style="width:100%;height:100%;object-fit:cover;display:block;margin:0;border-radius:0;">
-        <source src="pi05/camera-above.mp4" type="video/mp4">
+      <video autoplay muted loop playsinline poster="/pi05/camera-above-poster.jpg" style="width:100%;height:100%;object-fit:cover;display:block;margin:0;border-radius:0;">
+        <source src="/pi05/camera-above.mp4" type="video/mp4">
       </video>
     </div>
   </foreignObject>
@@ -102,11 +102,11 @@ This project was a first for me in several ways: the first vision-language-actio
 *The π0.5 inference procedure: inputs are prefilled through the VLM once per action chunk, then the 300M-parameter action expert denoises the chunk into continuous actions over N steps. Redrawn after the architecture figure in [π0.5: a Vision-Language-Action Model with Open-World Generalization, Physical Intelligence](https://www.pi.website/blog/pi05).*
 
 <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;">
-  <video autoplay muted loop playsinline poster="pi05/libero-rollout-poster.jpg" style="flex:1;min-width:220px;border-radius:12px;">
-    <source src="pi05/libero-rollout.mp4" type="video/mp4">
+  <video autoplay muted loop playsinline poster="/pi05/libero-rollout-poster.jpg" style="flex:1;min-width:220px;border-radius:12px;">
+    <source src="/pi05/libero-rollout.mp4" type="video/mp4">
   </video>
-  <video autoplay muted loop playsinline poster="pi05/denoise-poster.jpg" style="flex:1;min-width:220px;border-radius:12px;">
-    <source src="pi05/denoise.mp4" type="video/mp4">
+  <video autoplay muted loop playsinline poster="/pi05/denoise-poster.jpg" style="flex:1;min-width:220px;border-radius:12px;">
+    <source src="/pi05/denoise.mp4" type="video/mp4">
   </video>
 </div>
 
@@ -115,11 +115,11 @@ This project was a first for me in several ways: the first vision-language-actio
 Two things make this expensive on embedded hardware, and I find it useful to keep them apart. The VLM is large, so each prediction is dominated by reading billions of parameters from memory. The action expert is small, but it runs once per denoising step, so its cost is multiplied. On top of that, every prediction consumes multiple camera streams:
 
 <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;">
-  <video autoplay muted loop playsinline poster="pi05/camera-front-poster.jpg" style="flex:1;min-width:220px;border-radius:12px;">
-    <source src="pi05/camera-front.mp4" type="video/mp4">
+  <video autoplay muted loop playsinline poster="/pi05/camera-front-poster.jpg" style="flex:1;min-width:220px;border-radius:12px;">
+    <source src="/pi05/camera-front.mp4" type="video/mp4">
   </video>
-  <video autoplay muted loop playsinline poster="pi05/camera-above-poster.jpg" style="flex:1;min-width:220px;border-radius:12px;">
-    <source src="pi05/camera-above.mp4" type="video/mp4">
+  <video autoplay muted loop playsinline poster="/pi05/camera-above-poster.jpg" style="flex:1;min-width:220px;border-radius:12px;">
+    <source src="/pi05/camera-above.mp4" type="video/mp4">
   </video>
 </div>
 
