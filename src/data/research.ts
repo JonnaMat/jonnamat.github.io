@@ -263,17 +263,17 @@ export const sections: Section[] = [
       "Selected pull requests. Projects and more contributions are included below.",
     entries: [
       {
-        id: "pr-ml-planner-road-border-prefilter",
+        id: "pr-ml-planner-road-border-rtree",
         kind: "pr",
         title:
-          "perf(ml_planner): skip road border checks that bounding boxes rule out",
+          "perf(ml_planner): query road borders from a packed R-tree",
         summary:
-          "Cuts ML planner road-border avoidance from 14.31 ms to 1.35 ms mean per tick (24.12 ms to 2.11 ms p95) by skipping distance and intersection checks ruled out by segment bounding boxes, with bit-identical outputs.",
+          "Cuts ML planner road-border avoidance from 14.31 ms to 0.276 ms mean per tick (27.34 ms to 0.780 ms p99) by querying a packed R-tree of segment bounding boxes, with bit-identical outputs.",
         summaryEmphasis: [
-          "road-border avoidance from 14.31 ms to 1.35 ms mean per tick (24.12 ms to 2.11 ms p95)",
+          "road-border avoidance from 14.31 ms to 0.276 ms mean per tick (27.34 ms to 0.780 ms p99)",
         ],
-        link: "https://github.com/tier4/pilot_auto_planning/pull/84",
-        date: "4 Dec 2026",
+        link: "https://github.com/tier4/pilot_auto_planning/pull/104",
+        date: "8 Dec 2026",
         repo: "tier4/pilot_auto_planning",
         external: true,
       },
