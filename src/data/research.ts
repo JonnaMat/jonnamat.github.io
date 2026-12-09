@@ -526,6 +526,7 @@ export const sections: Section[] = [
           "GAIA 2025: practical barriers to deploying generative models, from inference performance to security constraints.",
         link: "https://www.youtube.com/watch?v=8ZbgHLie4rI",
         date: "2025",
+        external: true,
       },
       {
         id: "edgeai-2025",
@@ -535,6 +536,7 @@ export const sections: Section[] = [
           "EdgeAI Foundation 2025: common failure modes in edge model optimization, and how to avoid speedups that do not survive deployment.",
         link: "https://www.youtube.com/watch?v=_gXU6T6DrWo",
         date: "2025",
+        external: true,
       },
       {
         id: "nyteknik-rising-star",
@@ -554,6 +556,7 @@ export const sections: Section[] = [
           "tinyML EMEA 2023: how structured pruning affects the learning-rate and weight-decay landscape, and what that means for tuning compressed models.",
         link: "https://www.youtube.com/watch?v=-dn0UR7iUyc",
         date: "2023",
+        external: true,
       },
     ],
   },
