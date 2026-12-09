@@ -1,6 +1,9 @@
 ---
 title: "FlashHead: Engineering Deep Dive"
 tags: ["FlashHead", "LLM Optimization", "Information Retrieval", "Hardware-Aware"]
+description: "The engineering story behind FlashHead: why the language-model head resists quantization, how balanced clustering keeps latency predictable, and which trade-offs survived."
+keywords: ["FlashHead", "language model head", "LLM inference speedup", "vLLM plugin", "balanced clustering", "classification head bottleneck"]
+updated: "10 Dec 2026"
 image: "https://raw.githubusercontent.com/embedl/flash-head/master/docs/flash_head_flow_diagram_dark.svg"
 imageAlt: "FlashHead two-stage retrieval flow diagram"
 kind: "deep-dive"
@@ -142,3 +145,28 @@ ended up being the right trade-offs, even if they’re not always *“optimal”
 - **1.75×** model-level speedup (Llama-3.2, Gemma-3, Qwen-3)
 - Training-free - drop-in replacement, no fine-tuning needed
 - Works with vLLM out of the box
+
+## FAQ
+
+### What is FlashHead?
+
+FlashHead is a training-free replacement for the language-model classification head. It reframes next-token prediction as retrieval, replacing one large vocabulary matmul with clustered lookup and a smaller matmul.
+
+### Does FlashHead require fine-tuning?
+
+No. FlashHead is a drop-in replacement that works with existing model weights and integrates through vLLM's plugin entry point.
+
+### Why is the language-model head a bottleneck?
+
+For small models, the head cannot be quantized like the rest of the network, and the vocabulary dimension is often larger than the hidden dimension. That makes the final projection a disproportionate share of inference latency.
+
+### Does FlashHead trade accuracy for speed?
+
+The published results target the original model's accuracy while reducing end-to-end inference time. The deep dive covers where trade-offs were acceptable and where they were not.
+
+## Further reading
+
+- [FlashHead: Efficient Drop-In Replacement for the Classification Head](https://arxiv.org/abs/2603.14591)
+- [embedl/flash-head on GitHub](https://github.com/embedl/flash-head)
+- [How to Prune Attention](/cards/how-to-prune-attention/)
+- [How to Build a vLLM Plugin](https://huggingface.co/blog/JonnaMat/how-to-vllm-plugin)

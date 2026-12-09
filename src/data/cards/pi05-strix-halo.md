@@ -1,6 +1,10 @@
 ---
 title: "Robot Reasoning Under 100 ms: π0.5 on AMD Strix Halo"
 tags: ["Robotics", "VLA Models", "Edge AI", "AMD"]
+description: "Optimizing Physical Intelligence's π0.5 vision-language-action model for the AMD Ryzen AI Embedded iGPU, reaching sub-100 ms reasoning with no accuracy loss."
+keywords: ["pi0.5", "π0.5", "AMD Strix Halo", "vision-language-action model", "VLA", "robot inference latency", "edge AI", "AMD Ryzen AI Embedded"]
+updated: "10 Dec 2026"
+related: ["how-to-prune-attention", "flashhead-deep-dive"]
 kind: "blog"
 hook: "This spring and summer of 2026, my team and I optimized Physical Intelligence's π0.5 to reason in under 100 milliseconds on an embedded AMD iGPU, with no loss in accuracy. Here, I will share a bit about the model, the deployment workflow, and the role of latency in robotic control."
 link: "https://www.embedl.com/news/embedl-joins-amds-open-robotics-ecosystem-robot-reasoning-under-100-ms"
@@ -9,7 +13,7 @@ link2: "https://www.amd.com/en/products/system-on-modules/kria/ai.html"
 ctaLabel2: "AMD Kria AI"
 ---
 
-# Robot Reasoning Under 100 ms
+# Robot Reasoning Under 100 ms: π0.5 on AMD Strix Halo
 
 <video autoplay muted loop playsinline poster="/pi05/side-by-side-poster.jpg" style="width:100%;border-radius:12px;">
   <source src="/pi05/side-by-side.mp4" type="video/mp4">
@@ -152,7 +156,29 @@ On a personal note, most of my edge work so far has been on NVIDIA, Qualcomm, an
 
 Robotic foundation models are growing faster than embedded compute, and I do not expect that to reverse. Closing the gap is an optimization problem: adapt the model to the silicon without giving up the accuracy that justified the model in the first place. π0.5 reasoning in under 100 ms on an embedded iGPU is one measure of what that looks like, and I am fairly sure it is not the floor.
 
-**Sources & further reading**
+## FAQ
+
+### What is π0.5?
+
+π0.5 is a vision-language-action model from Physical Intelligence. It takes camera images and an instruction, then predicts a chunk of robot actions for tasks such as mobile manipulation.
+
+### How fast is the optimized π0.5?
+
+The optimized deployment reasons in under 100 ms on the AMD Ryzen AI Embedded iGPU. That keeps inference below the control-loop budget for a policy that emits 50-action chunks at 50 Hz.
+
+### What hardware runs the optimized model?
+
+It runs on the AMD Ryzen AI Embedded iGPU, with deployment paths for both Windows and Linux. The work was featured in the AMD Advancing AI 2026 keynote.
+
+### Does the optimization reduce accuracy?
+
+No. The optimized π0.5 meets the sub-100 ms target without loss in accuracy compared with the original model.
+
+### Why does latency matter for a robot?
+
+Latency sets the replanning cadence. A slower model acts on a stale plan for longer, which makes the robot less responsive to slips and moved objects. Below roughly 100 ms, the model stops being the bottleneck of the control loop.
+
+## Sources & further reading
 
 - [Embedl joins AMD's Open Robotics Ecosystem: robot reasoning under 100 ms](https://www.embedl.com/news/embedl-joins-amds-open-robotics-ecosystem-robot-reasoning-under-100-ms)
 - [AMD Newsroom: AAI 2026, an open turnkey platform for Physical AI](https://newsroom.amd.com/news/aai-2026-kria-robotics-dev-platform/)

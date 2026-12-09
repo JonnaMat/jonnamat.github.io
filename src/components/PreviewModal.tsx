@@ -9,6 +9,8 @@ import {
   getRepo,
 } from "../data/content";
 import { loadCard, parseMarkdown } from "../data/cards/loader";
+import type { ResearchEntry } from "../data/research";
+import { cardPath } from "../router";
 import {
   GitHubIcon,
   ExternalLinkIcon,
@@ -25,6 +27,41 @@ interface GitHubStats {
   stars: number;
   forks: number;
   language: string;
+}
+
+function withoutLeadingHeading(markdown: string): string {
+  return markdown.replace(/^\s*#\s+[^\n]*(?:\n+|$)/, "");
+}
+
+function RelatedCardLink({ card }: { card: ResearchEntry }) {
+  const className =
+    "text-sm px-3 py-1.5 rounded-lg bg-dracula-bg-light hover:bg-dracula-selection text-dracula-cyan hover:text-dracula-cyan transition-colors";
+
+  if (card.link.includes("://")) {
+    return (
+      <a
+        href={card.link}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={className}
+      >
+        {card.title}
+      </a>
+    );
+  }
+
+  return (
+    <a
+      href={cardPath(card.link)}
+      onClick={(event) => {
+        event.preventDefault();
+        useResearchStore.getState().navigateToCard(card.id);
+      }}
+      className={className}
+    >
+      {card.title}
+    </a>
+  );
 }
 
 function BackLink() {
@@ -634,17 +671,7 @@ export function PreviewModal() {
                     }
                     if (relatedCard) {
                       return (
-                        <button
-                          key={relatedSlug}
-                          onClick={() =>
-                            useResearchStore
-                              .getState()
-                              .navigateToCard(relatedCard.id)
-                          }
-                          className="text-sm px-3 py-1.5 rounded-lg bg-dracula-bg-light hover:bg-dracula-selection text-dracula-cyan hover:text-dracula-cyan transition-colors"
-                        >
-                          {relatedCard.title}
-                        </button>
+                        <RelatedCardLink key={relatedCard.id} card={relatedCard} />
                       );
                     } else if (relatedSlug.includes("://")) {
                       return (
@@ -702,17 +729,7 @@ export function PreviewModal() {
                     }
                     if (relatedCard) {
                       return (
-                        <button
-                          key={relatedSlug}
-                          onClick={() =>
-                            useResearchStore
-                              .getState()
-                              .navigateToCard(relatedCard.id)
-                          }
-                          className="text-sm px-3 py-1.5 rounded-lg bg-dracula-bg-light hover:bg-dracula-selection text-dracula-cyan hover:text-dracula-cyan transition-colors"
-                        >
-                          {relatedCard.title}
-                        </button>
+                        <RelatedCardLink key={relatedCard.id} card={relatedCard} />
                       );
                     } else if (relatedSlug.includes("://")) {
                       return (
@@ -892,17 +909,7 @@ export function PreviewModal() {
                     }
                     if (relatedCard) {
                       return (
-                        <button
-                          key={relatedSlug}
-                          onClick={() =>
-                            useResearchStore
-                              .getState()
-                              .navigateToCard(relatedCard.id)
-                          }
-                          className="text-sm px-3 py-1.5 rounded-lg bg-dracula-bg-light hover:bg-dracula-selection text-dracula-cyan hover:text-dracula-cyan transition-colors"
-                        >
-                          {relatedCard.title}
-                        </button>
+                        <RelatedCardLink key={relatedCard.id} card={relatedCard} />
                       );
                     } else if (relatedSlug.includes("://")) {
                       return (
@@ -1005,17 +1012,7 @@ export function PreviewModal() {
                     }
                     if (relatedCard) {
                       return (
-                        <button
-                          key={relatedSlug}
-                          onClick={() =>
-                            useResearchStore
-                              .getState()
-                              .navigateToCard(relatedCard.id)
-                          }
-                          className="text-sm px-3 py-1.5 rounded-lg bg-dracula-bg-light hover:bg-dracula-selection text-dracula-cyan hover:text-dracula-cyan transition-colors"
-                        >
-                          {relatedCard.title}
-                        </button>
+                        <RelatedCardLink key={relatedCard.id} card={relatedCard} />
                       );
                     } else if (relatedSlug.includes("://")) {
                       return (
@@ -1174,6 +1171,22 @@ export function PreviewModal() {
             </p>
           )}
 
+          {(/^(?:\d{1,2}\s+\w+\s+)?\d{4}$/.test(previewCard.description) ||
+            previewCard.updated) && (
+            <p className="mb-4 font-mono text-xs text-dracula-comment">
+              {/^(?:\d{1,2}\s+\w+\s+)?\d{4}$/.test(
+                previewCard.description,
+              ) && <span>Published {previewCard.description}</span>}
+              {/^(?:\d{1,2}\s+\w+\s+)?\d{4}$/.test(
+                previewCard.description,
+              ) &&
+                previewCard.updated && <span aria-hidden="true"> · </span>}
+              {previewCard.updated && (
+                <span>Updated {previewCard.updated}</span>
+              )}
+            </p>
+          )}
+
           {/* {(content?.image || previewCard?.image) && (
             <div className="mb-6 rounded-xl overflow-hidden border border-dracula-bg-light">
               <img
@@ -1195,7 +1208,9 @@ export function PreviewModal() {
               ref={markdownRef}
               className="prose prose-invert prose-sm max-w-none mb-6 markdown-body"
               dangerouslySetInnerHTML={{
-                __html: parseMarkdown(markdownContent.body),
+                __html: parseMarkdown(
+                  withoutLeadingHeading(markdownContent.body),
+                ),
               }}
             />
           )}
@@ -1264,17 +1279,7 @@ export function PreviewModal() {
                       }
                       if (relatedCard) {
                         return (
-                          <button
-                            key={relatedSlug}
-                            onClick={() =>
-                              useResearchStore
-                                .getState()
-                                .navigateToCard(relatedCard.id)
-                            }
-                            className="text-sm px-3 py-1.5 rounded-lg bg-dracula-bg-light hover:bg-dracula-selection text-dracula-cyan hover:text-dracula-cyan transition-colors"
-                          >
-                            {relatedCard.title}
-                          </button>
+                          <RelatedCardLink key={relatedCard.id} card={relatedCard} />
                         );
                       } else if (relatedSlug.includes("://")) {
                         return (
@@ -1316,17 +1321,7 @@ export function PreviewModal() {
                     }
                     if (relatedCard) {
                       return (
-                        <button
-                          key={relatedSlug}
-                          onClick={() =>
-                            useResearchStore
-                              .getState()
-                              .navigateToCard(relatedCard.id)
-                          }
-                          className="text-sm px-3 py-1.5 rounded-lg bg-dracula-bg-light hover:bg-dracula-selection text-dracula-cyan hover:text-dracula-cyan transition-colors"
-                        >
-                          {relatedCard.title}
-                        </button>
+                        <RelatedCardLink key={relatedCard.id} card={relatedCard} />
                       );
                     } else if (relatedSlug.includes("://")) {
                       return (
@@ -1387,17 +1382,7 @@ export function PreviewModal() {
                   }
                   if (relatedCard) {
                     return (
-                      <button
-                        key={relatedSlug}
-                        onClick={() =>
-                          useResearchStore
-                            .getState()
-                            .navigateToCard(relatedCard.id)
-                        }
-                        className="text-sm px-3 py-1.5 rounded-lg bg-dracula-bg-light hover:bg-dracula-selection text-dracula-cyan hover:text-dracula-cyan transition-colors"
-                      >
-                        {relatedCard.title}
-                      </button>
+                      <RelatedCardLink key={relatedCard.id} card={relatedCard} />
                     );
                   } else if (relatedSlug.includes("://")) {
                     return (
@@ -1439,17 +1424,7 @@ export function PreviewModal() {
                     }
                     if (relatedCard) {
                       return (
-                        <button
-                          key={relatedSlug}
-                          onClick={() =>
-                            useResearchStore
-                              .getState()
-                              .navigateToCard(relatedCard.id)
-                          }
-                          className="text-sm px-3 py-1.5 rounded-lg bg-dracula-bg-light hover:bg-dracula-selection text-dracula-cyan hover:text-dracula-cyan transition-colors"
-                        >
-                          {relatedCard.title}
-                        </button>
+                        <RelatedCardLink key={relatedCard.id} card={relatedCard} />
                       );
                     } else if (relatedSlug.includes("://")) {
                       return (

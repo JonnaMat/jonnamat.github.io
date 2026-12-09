@@ -14,6 +14,13 @@ import {
 import { cardPath, parseRoute } from "./router";
 import { useResearchStore } from "./store/researchStore";
 
+export {
+  buildFeed,
+  buildLlmsFullTxt,
+  buildLlmsTxt,
+  buildMarkdownFiles,
+} from "./data/agentFiles";
+
 export interface PrerenderRoute {
   path: string;
   metadata: PageMetadata;

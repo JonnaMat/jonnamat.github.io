@@ -1,6 +1,9 @@
 ---
 title: "Cross-Entropy Loss"
 tags: ["Mathematics", "Foundations", "Loss Functions", "Machine Learning"]
+description: "A worked explanation of cross-entropy loss for classification and next-token prediction: softmax, numerical stability, and why the gradient collapses to prediction minus target."
+keywords: ["cross-entropy loss", "softmax", "classification loss", "log loss", "next-token prediction", "machine learning fundamentals"]
+updated: "10 Dec 2026"
 kind: "deep-dive"
 hook: "How wrong are my predictions compared to the ground truth? Understanding the core loss function for classification."
 image: ""
@@ -17,7 +20,7 @@ keyPoints:
 
 Cross-entropy loss is the standard objective for classification tasks in modern machine learning, including deep learning and large language models.
 
-In classification, models output **logits**, i.e. raw (unnormalized) scores for each class. In large language models (LLMs), next-token predictionis also interpreted as a classification problem: the vocabulary (often 100k+ tokens) defines the class space, and logits are obtained by projecting hidden states onto the vocabulary matrix.
+In classification, models output **logits**, i.e. raw (unnormalized) scores for each class. In large language models (LLMs), next-token prediction is also interpreted as a classification problem: the vocabulary (often 100k+ tokens) defines the class space, and logits are obtained by projecting hidden states onto the vocabulary matrix.
 
 The central question becomes: *How confident and correct is my model?*
 
@@ -54,7 +57,7 @@ Given the ground truth class index \( i \), the cross-entropy loss is:
 
 
 \[
- L = -log(p_i) = -log(\frac{e^{z_j}}{\sum_k e^{z_k}}). 
+ L = -\log(p_i) = -\log\left(\frac{e^{z_i}}{\sum_k e^{z_k}}\right).
 \]
 
 This measures how much probability mass the model assigns to the correct class.
@@ -121,6 +124,9 @@ This makes it fundamentally different from accuracy.
 ### Naïve Implementation
 
 ```python
+import numpy as np
+
+
 def cross_entropy_loss(
     logits: np.ndarray,  # (n, d)
     targets: np.ndarray  # (n,)
@@ -244,10 +250,34 @@ We used the following identities:
 - This leads to efficient and numerically stable training
 - No explicit logarithms or exponentials appear in the final gradient
 
-# Key Takeaways
+## Key Takeaways
 
 - Cross-entropy measures confidence in the correct class
 - Softmax makes predictions comparable across classes
 - The loss is relative, not absolute
 - Numerical stability is essential in practice
 - The gradient simplifies to a remarkably elegant form
+
+## FAQ
+
+### What is cross-entropy loss?
+
+Cross-entropy loss measures how much probability a model assigns to the correct class. For a correct class probability \( p_i \), the loss is \( -\log(p_i) \), so confident correct predictions produce low loss and confident wrong predictions produce high loss.
+
+### Why is cross-entropy used with softmax?
+
+Softmax turns raw logits into a valid probability distribution, and cross-entropy then compares that distribution with the target class. The combination also has a clean gradient, \( p - y \), which makes backpropagation efficient and numerically stable.
+
+### Why is the softmax cross-entropy gradient prediction minus target?
+
+The logarithm cancels the softmax normalizer, leaving the derivative of the loss with respect to each logit as the predicted probability minus the one-hot target. That is why the final gradient is simply \( p - y \).
+
+### What is the difference between cross-entropy loss and accuracy?
+
+Accuracy counts correct predictions and ignores confidence. Cross-entropy also rewards confidence in the correct class, so a correct but uncertain prediction has a higher loss than a correct and confident one.
+
+## Further reading
+
+- [How to Prune Attention](/cards/how-to-prune-attention/)
+- [FlashHead: Engineering Deep Dive](/cards/flashhead-deep-dive/)
+- [Softmax and cross-entropy (Deep Learning book, Goodfellow et al.)](https://www.deeplearningbook.org/)

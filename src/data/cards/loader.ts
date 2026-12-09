@@ -19,6 +19,9 @@ import opencodeOnAndroid from './opencode-on-android.md?raw';
 export interface CardFrontmatter {
   title: string;
   tags: string[];
+  description?: string;
+  keywords?: string[];
+  updated?: string;
   image?: string;
   imageAlt?: string;
   quote?: string;

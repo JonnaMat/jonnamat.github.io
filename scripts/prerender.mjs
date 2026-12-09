@@ -30,15 +30,21 @@ function absoluteImage(image, canonical) {
 
 function buildHead(metadata) {
   const image = absoluteImage(metadata.image, metadata.canonical);
+  const jsonLd = Array.isArray(metadata.jsonLd)
+    ? metadata.jsonLd
+    : [metadata.jsonLd];
   const tags = [
     `<title>${escapeHtml(metadata.title)}</title>`,
     `<meta name="title" content="${escapeHtml(metadata.title)}" />`,
     `<meta name="description" content="${escapeHtml(metadata.description)}" />`,
     `<meta name="keywords" content="${escapeHtml(metadata.keywords.join(", "))}" />`,
     `<meta name="author" content="Jonna Matthiesen" />`,
-    `<meta name="robots" content="index, follow" />`,
+    `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />`,
     `<link rel="canonical" href="${escapeHtml(metadata.canonical)}" />`,
+    metadata.hasMarkdown &&
+      `<link rel="alternate" type="text/markdown" href="${escapeHtml(`${metadata.canonical}index.md`)}" />`,
     `<meta property="og:type" content="${escapeHtml(metadata.type)}" />`,
+    `<meta property="og:locale" content="en_US" />`,
     `<meta property="og:site_name" content="Jonna Matthiesen" />`,
     `<meta property="og:title" content="${escapeHtml(metadata.title)}" />`,
     `<meta property="og:description" content="${escapeHtml(metadata.description)}" />`,
@@ -53,7 +59,12 @@ function buildHead(metadata) {
     image && `<meta name="twitter:image" content="${escapeHtml(image)}" />`,
     metadata.published &&
       `<meta property="article:published_time" content="${escapeHtml(metadata.published)}" />`,
-    `<script type="application/ld+json">${JSON.stringify(metadata.jsonLd).replace(/</g, "\\u003c")}</script>`,
+    metadata.updated &&
+      `<meta property="article:modified_time" content="${escapeHtml(metadata.updated)}" />`,
+    ...jsonLd.map(
+      (node) =>
+        `<script type="application/ld+json">${JSON.stringify(node).replace(/</g, "\\u003c")}</script>`,
+    ),
   ].filter(Boolean);
 
   return tags.join("\n        ");
@@ -99,7 +110,14 @@ async function findSsrEntry() {
 }
 
 const ssrEntry = await findSsrEntry();
-const { getRoutes, render } = await import(pathToFileURL(ssrEntry).href);
+const {
+  getRoutes,
+  render,
+  buildFeed,
+  buildLlmsFullTxt,
+  buildLlmsTxt,
+  buildMarkdownFiles,
+} = await import(pathToFileURL(ssrEntry).href);
 
 const routes = getRoutes();
 const template = await readFile(path.join(distDir, "index.html"), "utf8");
@@ -124,7 +142,7 @@ const notFoundMetadata = {
 };
 const notFoundHtml = injectPage(template, render("/404"), notFoundMetadata)
   .replace(
-    '<meta name="robots" content="index, follow" />',
+    '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />',
     '<meta name="robots" content="noindex" />',
   );
 await writeFile(path.join(distDir, "404.html"), notFoundHtml);
@@ -135,8 +153,10 @@ ${routes
   .map(
     (route) =>
       `  <url><loc>${escapeHtml(route.metadata.canonical)}</loc>${
-        route.metadata.published
-          ? `<lastmod>${escapeHtml(route.metadata.published)}</lastmod>`
+        route.metadata.updated || route.metadata.published
+          ? `<lastmod>${escapeHtml(
+              route.metadata.updated ?? route.metadata.published,
+            )}</lastmod>`
           : ""
       }</url>`,
   )
@@ -144,7 +164,17 @@ ${routes
 </urlset>
 `;
 await writeFile(path.join(distDir, "sitemap.xml"), sitemap);
+await writeFile(path.join(distDir, "feed.xml"), buildFeed());
+await writeFile(path.join(distDir, "llms.txt"), buildLlmsTxt());
+await writeFile(path.join(distDir, "llms-full.txt"), buildLlmsFullTxt());
+
+const markdownFiles = buildMarkdownFiles();
+for (const file of markdownFiles) {
+  const outputPath = path.join(distDir, file.path);
+  await mkdir(path.dirname(outputPath), { recursive: true });
+  await writeFile(outputPath, file.content);
+}
 
 console.log(
-  `Prerendered ${routes.length} pages, 404.html, and sitemap.xml into dist/.`,
+  `Prerendered ${routes.length} pages, ${markdownFiles.length} Markdown twins, 404.html, sitemap.xml, feed.xml, llms.txt, and llms-full.txt into dist/.`,
 );

@@ -41,6 +41,10 @@ export interface Entry {
   /** Repository shown under the date, e.g. `tier4/autoware-ml`. */
   repo?: string;
   authors?: string[];
+  /** Page-specific search terms for the detail page metadata. */
+  keywords?: string[];
+  /** Last substantial edit, used for `dateModified` and the sitemap. */
+  updated?: string;
   external?: boolean;
 }
 
@@ -69,6 +73,7 @@ export interface ResearchEntry {
   link: string;
   cardType: CardType;
   authors?: string[];
+  updated?: string;
   externalOnly?: boolean;
 }
 
@@ -105,6 +110,7 @@ export function toDetailEntry(entry: Entry): ResearchEntry {
         ? "deep-dive"
         : meta.cardType,
     authors: entry.authors,
+    updated: entry.updated,
     externalOnly: entry.external,
   };
 }
@@ -154,11 +160,20 @@ export const sections: Section[] = [
       {
         id: "opencode-on-android",
         kind: "writing",
-        title: "OpenCode on Android: A Complete Phone-Only Setup",
+        title: "Run OpenCode in Termux on Android",
         summary:
-          "Setup guide for the Android client, the community Termux build, GitHub auth, and local pairing.",
+          "Run OpenCode in Termux on Android without a PC: install the native aarch64 build, authenticate GitHub, and pair the optional Android app.",
         link: "opencode-on-android",
         date: "5 Dec 2026",
+        updated: "10 Dec 2026",
+        keywords: [
+          "OpenCode Termux",
+          "OpenCode Android",
+          "run OpenCode in Termux",
+          "Termux AI coding agent",
+          "Android terminal AI",
+          "phone-only coding setup",
+        ],
       },
       {
         id: "alpamayo-2-super",
@@ -178,6 +193,14 @@ export const sections: Section[] = [
           "Optimizing Physical Intelligence's π0.5 vision-language-action model for the AMD Ryzen AI Embedded iGPU, reaching sub-100 ms reasoning with no accuracy loss.",
         link: "pi05-strix-halo",
         date: "5 Aug 2026",
+        updated: "10 Dec 2026",
+        keywords: [
+          "pi0.5",
+          "AMD Strix Halo",
+          "vision-language-action model",
+          "robot inference latency",
+          "edge AI",
+        ],
       },
       {
         id: "cosmos-report",
@@ -197,6 +220,14 @@ export const sections: Section[] = [
           "The engineering story behind FlashHead: why the head cannot be quantized like the rest of the model, how balanced clustering produced predictable latency, and which trade-offs survived.",
         link: "flashhead-deep-dive",
         date: "17 Apr 2026",
+        updated: "10 Dec 2026",
+        keywords: [
+          "FlashHead",
+          "language model head",
+          "LLM inference speedup",
+          "vLLM plugin",
+          "balanced clustering",
+        ],
       },
     ],
     expands: [
@@ -211,6 +242,31 @@ export const sections: Section[] = [
               "A structured view of attention pruning: removing heads, trimming channels inside each head, and shrinking the shared embedding width.",
             link: "how-to-prune-attention",
             date: "17 Apr 2026",
+            updated: "10 Dec 2026",
+            keywords: [
+              "attention pruning",
+              "structured pruning",
+              "vision transformers",
+              "model compression",
+            ],
+          },
+          {
+            id: "cross-entropy-loss",
+            kind: "writing",
+            title: "Cross-Entropy Loss",
+            summary:
+              "A worked explanation of cross-entropy loss for classification and next-token prediction: softmax, numerical stability, and why the gradient collapses to prediction minus target.",
+            link: "cross-entropy-loss",
+            date: "19 Apr 2026",
+            updated: "10 Dec 2026",
+            keywords: [
+              "cross-entropy loss",
+              "softmax",
+              "classification loss",
+              "log loss",
+              "next-token prediction",
+              "machine learning fundamentals",
+            ],
           },
           {
             id: "vllm-plugin",
@@ -240,6 +296,14 @@ export const sections: Section[] = [
               "Adapting LRASPP for TI's TIDL toolchain and applying latency-aware pruning. Reaches 15.5 ms per inference, a 3× speedup with a 0.9% mIoU drop.",
             link: "https://www.embedl.com/semantic-segmentation-in-real-time-on-tis-tda4vm",
             date: "2024",
+            keywords: [
+              "semantic segmentation",
+              "TIDL",
+              "TDA4VM",
+              "LRASPP",
+              "real-time inference",
+              "edge AI",
+            ],
           },
           {
             id: "vit-jetson-orin",
@@ -250,6 +314,14 @@ export const sections: Section[] = [
               "TensorRT, mixed-precision quantization, and structured pruning. The final model runs 2× faster with more than 2× lower energy per inference and less than 1% accuracy drop.",
             link: "https://www.embedl.com/optimizing-vision-transformers-for-peak-performance-on-nvidia-jetson-agx-orinvidia-jetson-agx-orin",
             date: "2024",
+            keywords: [
+              "vision transformers",
+              "NVIDIA Jetson AGX Orin",
+              "TensorRT",
+              "mixed-precision quantization",
+              "structured pruning",
+              "energy efficiency",
+            ],
           },
         ],
       },
@@ -348,6 +420,13 @@ export const sections: Section[] = [
               "Up to 2× model-level inference speedup from a training-free replacement for the language-model head. Integrates through vLLM's plugin entry point.",
             link: "https://github.com/embedl/flash-head",
             date: "Open source",
+            keywords: [
+              "FlashHead",
+              "vLLM plugin",
+              "LLM inference",
+              "language model head",
+              "open source",
+            ],
           },
           {
             id: "edge-inference-benchmarks",
@@ -367,6 +446,12 @@ export const sections: Section[] = [
               "A Slack bot that brings Hugging Face model, dataset, and Space releases into a team channel with configurable alerts.",
             link: "https://github.com/JonnaMat/huggingface-slack-app",
             date: "Open source",
+            keywords: [
+              "Hugging Face Slack bot",
+              "Slack integration",
+              "Hugging Face notifications",
+              "open source",
+            ],
           },
           {
             id: "magic-machine",
@@ -526,6 +611,13 @@ export const sections: Section[] = [
           "GAIA 2025: practical barriers to deploying generative models, from inference performance to security constraints.",
         link: "https://www.youtube.com/watch?v=8ZbgHLie4rI",
         date: "2025",
+        keywords: [
+          "GAIA 2025",
+          "generative AI deployment",
+          "AI security",
+          "inference performance",
+          "AI talk",
+        ],
       },
       {
         id: "edgeai-2025",
@@ -535,6 +627,12 @@ export const sections: Section[] = [
           "EdgeAI Foundation 2025: common failure modes in edge model optimization, and how to avoid speedups that do not survive deployment.",
         link: "https://www.youtube.com/watch?v=_gXU6T6DrWo",
         date: "2025",
+        keywords: [
+          "EdgeAI Foundation",
+          "edge AI optimization",
+          "model deployment",
+          "AI talk",
+        ],
       },
       {
         id: "nyteknik-rising-star",
@@ -544,6 +642,12 @@ export const sections: Section[] = [
           "Ny Teknik, 2024. Awarded for contributions to AI engineering and for serving as a role model in a male-dominated field.",
         link: "https://www.nyteknik.se/ingenjorsdagen/ais-storsta-flaskhals-och-hur-tekniken-kan-losa-den/4347835",
         date: "2024",
+        keywords: [
+          "Ny Teknik Rising Star",
+          "engineering award",
+          "AI engineering",
+          "women in technology",
+        ],
       },
       {
         id: "tinyml-2023",
@@ -554,6 +658,13 @@ export const sections: Section[] = [
           "tinyML EMEA 2023: how structured pruning affects the learning-rate and weight-decay landscape, and what that means for tuning compressed models.",
         link: "https://www.youtube.com/watch?v=-dn0UR7iUyc",
         date: "2023",
+        keywords: [
+          "tinyML",
+          "hyperparameter sensitivity",
+          "neural network pruning",
+          "edge machine learning",
+          "AI talk",
+        ],
       },
     ],
   },
@@ -578,5 +689,16 @@ export function cardSlug(entry: Entry): string {
 export function findEntryByCardSlug(slug: string): Entry | undefined {
   return routableEntries.find(
     (entry) => cardSlug(entry) === slug || entry.id === slug,
+  );
+}
+
+/** Section that owns an entry, including entries inside expanders. */
+export function sectionForEntry(entry: Entry): Section | undefined {
+  return sections.find(
+    (section) =>
+      section.entries.some((candidate) => candidate.id === entry.id) ||
+      (section.expands ?? []).some((group) =>
+        group.entries.some((candidate) => candidate.id === entry.id),
+      ),
   );
 }

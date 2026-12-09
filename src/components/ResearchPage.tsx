@@ -189,6 +189,17 @@ export function ResearchPage() {
     };
   }, []);
 
+  // Detail routes render only the article, so search engines see one topic
+  // instead of the full portfolio repeated behind an overlay.
+  if (previewCard) {
+    return (
+      <div className="canvas-grid min-h-screen bg-dracula-bg text-dracula-foreground selection:bg-dracula-purple/30">
+        <h1 className="sr-only">{previewCard.title}</h1>
+        <PreviewModal />
+      </div>
+    );
+  }
+
   return (
     <div
       ref={pageRef}

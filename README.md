@@ -24,13 +24,15 @@ All content lives in `src/data/research.ts`. Add an object to the relevant secti
   summary: "One-line description.",
   link: "https://...", // or a local slug such as "flashhead-deep-dive"
   date: "18 Nov 2026", // optional label, e.g. "18 Nov 2026" or "Case study"
+  updated: "10 Dec 2026", // optional, drives dateModified and sitemap lastmod
+  keywords: ["search term", "another term"], // optional, detail-page metadata
   repo: "owner/name", // optional, shown with the date
 }
 ```
 
 Use `external: true` to link straight out instead of opening a detail view (as the pull-request entries do). Optional `summaryEmphasis` lists exact phrases from `summary` that should appear in the accent color. The hero summary and interests are controlled by the `heroSummary` and `heroInterests` constants in the same file. Leave either empty to hide it.
 
-Put extra entries in a section's optional `expands` array to show them behind labelled expanders, for example `{ label: "Projects", entries: [...] }`. Keep dated lists in descending order by hand. Adding a new section to `sections` automatically adds a navigation link. Local detail pages are markdown files in `src/data/cards/`.
+Put extra entries in a section's optional `expands` array to show them behind labelled expanders, for example `{ label: "Projects", entries: [...] }`. Keep dated lists in descending order by hand. Adding a new section to `sections` automatically adds a navigation link. Local detail pages are markdown files in `src/data/cards/`. A card can set its own `description`, `keywords`, and `updated` in frontmatter; the page metadata merges those with the entry fields. Add a `## FAQ` section with `###` questions to emit matching `FAQPage` JSON-LD automatically.
 
 ## Development
 
@@ -43,4 +45,4 @@ npm run dev
 npm run build
 ```
 
-`npm run build` typechecks, builds the client and an SSR bundle, then prerenders `/`, every `/cards/<slug>/` page, `404.html`, and `sitemap.xml`. Run `npm run preview` to inspect the static output.
+`npm run build` typechecks, builds the client and an SSR bundle, then prerenders `/`, every `/cards/<slug>/` page, `404.html`, and `sitemap.xml`. It also emits `feed.xml`, `llms.txt`, `llms-full.txt`, and a Markdown twin at `/cards/<slug>/index.md` for each local article, linked from the HTML head. Run `npm run preview` to inspect the static output.
