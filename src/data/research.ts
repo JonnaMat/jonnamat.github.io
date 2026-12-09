@@ -375,7 +375,7 @@ export const sections: Section[] = [
             summary:
               "An autonomous hypothesis, experiment, and verification loop for deep-learning optimization, with provenance and noise checks on the evidence rather than raw experiment scripts.",
             link: "https://github.com/JonnaMat/magic-machine",
-            date: "Nov 2026",
+            date: "Open source",
             external: true,
           },
         ],
