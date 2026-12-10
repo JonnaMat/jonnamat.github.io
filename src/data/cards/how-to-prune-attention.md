@@ -56,7 +56,8 @@ The only real problem: *not all heads are useless*.
 
 Some heads carry very specific signals (e.g. positional structure, long-range dependencies), so removing the wrong ones hurts quickly.
 
-Two papers explain why head pruning works in Transformer models: [Analyzing Multi-Head Self-Attention: Specialized Heads Do the Heavy Lifting, the Rest Can Be Pruned](https://arxiv.org/pdf/1905.09418) and [Are Sixteen Heads Really Better than One?](https://arxiv.org/abs/1905.10650).
+There are these papers ["Analyzing Multi-Head Self-Attention:
+Specialized Heads Do the Heavy Lifting, the Rest Can Be Pruned""](https://arxiv.org/pdf/1905.09418) and ["Are Sixteen Heads Really Better than One?"](https://arxiv.org/abs/1905.10650) talking exactly about why head pruning works in Transformer models.
 
 ### 2. Channel Pruning
 
@@ -108,28 +109,3 @@ The key insight: **prune what the hardware can actually use**. A sparse model th
 | Head | Moderate | High | Low |
 | Channel | Variable | Medium-High | Medium |
 | Embedding | High | High | High |
-
-## FAQ
-
-### What is attention pruning?
-
-Attention pruning removes structured capacity from the attention block: entire heads, channels inside the query/key/value projections, or the shared embedding width. The goal is lower latency and memory use without collapsing the tensor layout that compilers can optimize.
-
-### Which attention pruning method is easiest to deploy?
-
-Head pruning is usually the easiest structured change. Removing entire heads keeps tensor shapes aligned, so compilers and inference runtimes handle it well and latency drops roughly in proportion to the heads removed.
-
-### Does pruning attention always reduce latency?
-
-No. Sparse or irregular structures may not be accelerated by the target hardware. Prune what the compiler and hardware can actually use, then measure latency on the deployment target.
-
-### What is the difference between head pruning and channel pruning?
-
-Head pruning removes whole attention branches. Channel pruning keeps every head but reduces the width of the Q, K, and V projections, which is more fine-grained but requires more engineering to keep the head reshape valid.
-
-## Further reading
-
-- [Are Sixteen Heads Really Better than One?](https://arxiv.org/abs/1905.10650)
-- [Optimizing Vision Transformers on NVIDIA Jetson AGX Orin](https://www.embedl.com/optimizing-vision-transformers-for-peak-performance-on-nvidia-jetson-agx-orinvidia-jetson-agx-orin)
-- [FlashHead: Engineering Deep Dive](/cards/flashhead-deep-dive/)
-- [The Optimization Trap in EdgeAI](https://www.youtube.com/watch?v=_gXU6T6DrWo)
