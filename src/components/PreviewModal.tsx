@@ -346,7 +346,6 @@ export function PreviewModal() {
   const isGitHub = previewCard?.cardType === "github";
   const isArxiv = previewCard?.cardType === "arxiv";
   const isPaper = previewCard?.cardType === "paper";
-  const isYoutube = previewCard?.cardType === "youtube";
 
   const repo = previewCard?.link ? getRepo(previewCard.link) : null;
   const slug = previewCard?.link?.split("/").pop() || "";
@@ -759,40 +758,6 @@ export function PreviewModal() {
               <GitHubIcon className="w-5 h-5" /> View on GitHub
             </a>
           </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (isYoutube) {
-    let videoId = "";
-    if (previewCard?.link.includes("embed/")) {
-      videoId = previewCard.link.split("/").pop() || "";
-    } else if (previewCard?.link.includes("watch?v=")) {
-      videoId = previewCard.link.split("v=").pop() || "";
-    } else {
-      videoId = previewCard?.link.split("/").pop() || "";
-    }
-    const embedUrl = `https://www.youtube.com/embed/${videoId}`;
-
-    return (
-      <div
-        ref={overlayRef}
-        className="modal-overlay"
-        onClick={handleOverlayClick}
-      >
-        <div className="relative w-full max-w-5xl h-full flex items-center justify-center">
-          <div className="absolute left-4 top-4 z-10 rounded-lg bg-dracula-bg-dark/80 px-3 py-2">
-            <BackLink />
-          </div>
-          <iframe
-            src={embedUrl}
-            title={previewCard?.title}
-            className="w-full aspect-video rounded-xl shadow-2xl"
-            frameBorder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          />
         </div>
       </div>
     );
