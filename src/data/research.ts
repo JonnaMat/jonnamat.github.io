@@ -608,7 +608,7 @@ export const sections: Section[] = [
         title:
           "Deploying Generative AI on Military Edge Devices: Overcoming Challenges in Performance, Security, and Efficiency",
         summary:
-          "NATO IST-HFM-225, Wachtberg: deploying generative AI on constrained military edge devices. Covers SoC evaluation and compression with quantization, pruning, and knowledge distillation for real-time, secure use.",
+          "NATO IST-HFM-225, Wachtberg. Compression for constrained, real-time military hardware.",
         link: "https://www.sto.nato.int/document/deploying-generative-ai-on-military-edge-devices-overcoming-challenges-in-performance-security-and-efficiency-presentation",
         date: "2025",
         external: true,
@@ -629,7 +629,7 @@ export const sections: Section[] = [
         title:
           "The Size-Performance Paradox: When Tiny Models Fall Short in Edge Optimization",
         summary:
-          "We Make Future 2025, Bologna: why smaller edge models do not always run faster. Shows how hardware-aware compression balances model size with latency, energy use, and real-time reliability.",
+          "We Make Future 2025, Bologna. Why smaller can still miss latency and energy targets.",
         link: "https://www.wemakefuture.it/i/681cabed81dbbfaced513cab/",
         date: "2025",
         external: true,
@@ -649,7 +649,7 @@ export const sections: Section[] = [
         title:
           "Deploying Generative AI: Overcoming Challenges in Performance, Security, and Efficiency",
         summary:
-          "GAIA 2025: practical barriers to deploying generative models, from inference performance to security constraints.",
+          "GAIA 2025. Practical constraints for deploying generative models.",
         link: "https://www.youtube.com/watch?v=8ZbgHLie4rI",
         date: "2025",
         external: true,
@@ -666,7 +666,7 @@ export const sections: Section[] = [
         kind: "talk",
         title: "The Optimization Trap in EdgeAI",
         summary:
-          "EdgeAI Foundation 2025: common failure modes in edge model optimization, and how to avoid speedups that do not survive deployment.",
+          "EdgeAI Foundation 2025. When optimization wins fail in deployment.",
         link: "https://www.youtube.com/watch?v=_gXU6T6DrWo",
         date: "2025",
         external: true,
@@ -698,7 +698,7 @@ export const sections: Section[] = [
         title:
           "Sensitivity Analysis of Hyperparameters in Deep Neural-Network Pruning",
         summary:
-          "tinyML EMEA 2023: how structured pruning affects the learning-rate and weight-decay landscape, and what that means for tuning compressed models.",
+          "tinyML EMEA 2023. How pruning shifts tuning for learning rate and weight decay.",
         link: "https://www.youtube.com/watch?v=-dn0UR7iUyc",
         date: "2023",
         external: true,
