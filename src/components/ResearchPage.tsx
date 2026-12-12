@@ -189,6 +189,17 @@ export function ResearchPage() {
     };
   }, []);
 
+  // Detail routes render only the article, so search engines see one topic
+  // instead of the full portfolio repeated behind an overlay.
+  if (previewCard) {
+    return (
+      <div className="canvas-grid min-h-screen bg-dracula-bg text-dracula-foreground selection:bg-dracula-purple/30">
+        <h1 className="sr-only">{previewCard.title}</h1>
+        <PreviewModal />
+      </div>
+    );
+  }
+
   return (
     <div
       ref={pageRef}
@@ -299,7 +310,6 @@ export function ResearchPage() {
                 group.entries.length > 0 && (
                   <details
                     key={group.label}
-                    open
                     className="group mt-2 border-t border-dracula-selection/40 pt-4"
                   >
                     <summary className="cursor-pointer list-none font-mono text-[11px] uppercase tracking-[0.12em] text-dracula-cyan transition-colors hover:text-dracula-green [&::-webkit-details-marker]:hidden">

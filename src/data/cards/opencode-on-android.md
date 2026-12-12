@@ -1,12 +1,15 @@
 ---
-title: "How to Run OpenCode on Android Without a PC"
+title: "Run OpenCode in Termux on Android"
 tags: ["OpenCode", "Android", "Termux", "Tooling"]
+description: "Run OpenCode in Termux on Android without a PC: install the native aarch64 build, authenticate GitHub, and pair the optional Android app."
+keywords: ["OpenCode Termux", "OpenCode Android", "run OpenCode in Termux", "Termux AI coding agent", "Android terminal AI", "phone-only coding setup"]
+updated: "10 Dec 2026"
 kind: "blog"
 hook: "Run OpenCode on Android with Termux as the server and the Android app as the client."
 keyPoints: ["The app is the client; Termux runs the server", "The Termux build is a community aarch64 port", "Pair over the local network with a URL and password"]
 ---
 
-# OpenCode on Android
+# Run OpenCode in Termux on Android
 
 ## Requirements
 
@@ -64,3 +67,21 @@ The default server is local. `opencode pair --remote` exposes it through OpenTun
 <img src="/opencode-android.jpg" alt="OpenCode running on Android" width="320" />
 
 *OpenCode on Android.*
+
+## FAQ
+
+### Does OpenCode run in Termux?
+
+Yes. The community aarch64 build installs as the `opencode` command and runs the full terminal UI inside Termux. You can use it without the Android app.
+
+### Do I need proot or a Linux VM?
+
+No. This build links against Android's Bionic libc and runs directly in Termux, so there is no proot, chroot, or virtual machine to manage.
+
+### Can I use OpenCode on Android without a PC?
+
+Yes. Termux handles installation, Git authentication, and the OpenCode server. The Android app only adds a touch-friendly client that pairs with that server.
+
+### Where does the Android app fit in?
+
+The app does not run the model itself. It connects to the OpenCode server in Termux over your local network, or over OpenTunnel when you use `opencode pair --remote`.

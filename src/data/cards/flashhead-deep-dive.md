@@ -1,6 +1,9 @@
 ---
 title: "FlashHead: Engineering Deep Dive"
 tags: ["FlashHead", "LLM Optimization", "Information Retrieval", "Hardware-Aware"]
+description: "The engineering story behind FlashHead: why the language-model head resists quantization, how balanced clustering keeps latency predictable, and which trade-offs survived."
+keywords: ["FlashHead", "language model head", "LLM inference speedup", "vLLM plugin", "balanced clustering", "classification head bottleneck"]
+updated: "10 Dec 2026"
 image: "https://raw.githubusercontent.com/embedl/flash-head/master/docs/flash_head_flow_diagram_dark.svg"
 imageAlt: "FlashHead two-stage retrieval flow diagram"
 kind: "deep-dive"

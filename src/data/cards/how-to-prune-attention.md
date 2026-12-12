@@ -1,6 +1,9 @@
 ---
 title: "How to Prune Attention"
 tags: ["Attention", "Pruning", "Vision Transformers", "Research"]
+description: "A practical guide to attention pruning: removing heads, trimming channels inside each head, and shrinking the shared embedding width without breaking hardware acceleration."
+keywords: ["attention pruning", "structured pruning", "head pruning", "channel pruning", "vision transformers", "model compression"]
+updated: "10 Dec 2026"
 quote: "Good attention pruning removes structure the model is not using while preserving structure the compiler can still optimize."
 kind: "deep-dive"
 hook: "Attention pruning is about removing structured capacity from the attention block without collapsing the tensor layout that hardware and compilers expect. The main levers are heads, channels per head, and the shared embedding size."
@@ -10,7 +13,7 @@ keyPoints:
   - "Embedding-width pruning shrinks the shared representation that all heads draw from"
   - "Structured pruning is easier to accelerate than unstructured sparsity on most hardware"
   - "Each pruning axis has different accuracy and deployment tradeoffs"
-related: ["optimizing-vision-transformers-for-peak-performance-on-nvidia-jetson-agx-orinvidia-jetson-agx-orin", "_gXU6T6DrWo", "8ZbgHLie4rI"]
+related: ["flashhead-deep-dive", "optimizing-vision-transformers-for-peak-performance-on-nvidia-jetson-agx-orinvidia-jetson-agx-orin", "_gXU6T6DrWo", "8ZbgHLie4rI"]
 ---
 
 # How to Prune Attention

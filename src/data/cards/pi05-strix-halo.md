@@ -1,6 +1,10 @@
 ---
 title: "Robot Reasoning Under 100 ms: π0.5 on AMD Strix Halo"
 tags: ["Robotics", "VLA Models", "Edge AI", "AMD"]
+description: "Optimizing Physical Intelligence's π0.5 vision-language-action model for the AMD Ryzen AI Embedded iGPU, reaching sub-100 ms reasoning with no accuracy loss."
+keywords: ["pi0.5", "π0.5", "AMD Strix Halo", "vision-language-action model", "VLA", "robot inference latency", "edge AI", "AMD Ryzen AI Embedded"]
+updated: "10 Dec 2026"
+related: ["how-to-prune-attention", "flashhead-deep-dive"]
 kind: "blog"
 hook: "This spring and summer of 2026, my team and I optimized Physical Intelligence's π0.5 to reason in under 100 milliseconds on an embedded AMD iGPU, with no loss in accuracy. Here, I will share a bit about the model, the deployment workflow, and the role of latency in robotic control."
 link: "https://www.embedl.com/news/embedl-joins-amds-open-robotics-ecosystem-robot-reasoning-under-100-ms"
