@@ -118,7 +118,7 @@ export function toDetailEntry(entry: Entry): ResearchEntry {
 export const sections: Section[] = [
   {
     id: "publications",
-    title: "Selected publications",
+    title: "Publications",
     navLabel: "Publications",
     entries: [
       {
