@@ -603,6 +603,47 @@ export const sections: Section[] = [
     navLabel: "Recognition",
     entries: [
       {
+        id: "nato-edge-genai-2025",
+        kind: "talk",
+        title:
+          "Deploying Generative AI on Military Edge Devices: Overcoming Challenges in Performance, Security, and Efficiency",
+        summary:
+          "NATO IST-HFM-225, Wachtberg: deploying generative AI on constrained military edge devices. Covers SoC evaluation and compression with quantization, pruning, and knowledge distillation for real-time, secure use.",
+        link: "https://www.sto.nato.int/document/deploying-generative-ai-on-military-edge-devices-overcoming-challenges-in-performance-security-and-efficiency-presentation",
+        date: "2025",
+        external: true,
+        keywords: [
+          "NATO STO",
+          "IST-HFM-225",
+          "military edge AI",
+          "generative AI deployment",
+          "model compression",
+          "quantization",
+          "pruning",
+          "knowledge distillation",
+        ],
+      },
+      {
+        id: "wmf-size-performance-paradox-2025",
+        kind: "talk",
+        title:
+          "The Size-Performance Paradox: When Tiny Models Fall Short in Edge Optimization",
+        summary:
+          "We Make Future 2025, Bologna: why smaller edge models do not always run faster. Shows how hardware-aware compression balances model size with latency, energy use, and real-time reliability.",
+        link: "https://www.wemakefuture.it/i/681cabed81dbbfaced513cab/",
+        date: "2025",
+        external: true,
+        keywords: [
+          "We Make Future 2025",
+          "WMF",
+          "edge AI",
+          "model compression",
+          "hardware-aware optimization",
+          "latency",
+          "energy efficiency",
+        ],
+      },
+      {
         id: "gaia-2025",
         kind: "talk",
         title:
