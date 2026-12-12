@@ -72,9 +72,63 @@ function renderSummary(summary: string, emphasis: string[] = []) {
   );
 }
 
+function youtubeId(url: string): string | null {
+  try {
+    const parsed = new URL(url);
+    if (
+      parsed.hostname === "www.youtube.com" ||
+      parsed.hostname === "youtube.com" ||
+      parsed.hostname === "m.youtube.com"
+    ) {
+      return parsed.searchParams.get("v");
+    }
+    if (parsed.hostname === "youtu.be") {
+      return parsed.pathname.slice(1) || null;
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 function EntryRow({ entry }: { entry: Entry }) {
   const navigateToCard = useResearchStore((state) => state.navigateToCard);
   const label = entry.date ?? entryKindLabel(entry);
+  const videoId = youtubeId(entry.link);
+  const thumbnail = videoId
+    ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`
+    : null;
+
+  const title = entry.external ? (
+    <a
+      href={entry.link}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="transition-colors hover:text-dracula-cyan"
+    >
+      {entry.title} <span aria-hidden="true">↗</span>
+    </a>
+  ) : (
+    <a
+      href={cardPath(cardSlug(entry))}
+      onClick={(event) => {
+        if (
+          event.button !== 0 ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey
+        ) {
+          return;
+        }
+        event.preventDefault();
+        navigateToCard(entry.id);
+      }}
+      className="text-left transition-colors hover:text-dracula-cyan"
+    >
+      {entry.title}
+    </a>
+  );
 
   return (
     <article className="border-t border-dracula-selection/40 py-5">
@@ -88,51 +142,39 @@ function EntryRow({ entry }: { entry: Entry }) {
         )}
       </div>
 
-      <div className="mt-2">
-        <h3 className="text-base font-medium leading-snug">
-          {entry.external ? (
-            <a
-              href={entry.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-dracula-cyan"
-            >
-              {entry.title} <span aria-hidden="true">↗</span>
-            </a>
-          ) : (
-            <a
-              href={cardPath(cardSlug(entry))}
-              onClick={(event) => {
-                if (
-                  event.button !== 0 ||
-                  event.metaKey ||
-                  event.ctrlKey ||
-                  event.shiftKey ||
-                  event.altKey
-                ) {
-                  return;
-                }
-                event.preventDefault();
-                navigateToCard(entry.id);
-              }}
-              className="text-left transition-colors hover:text-dracula-cyan"
-            >
-              {entry.title}
-            </a>
+      <div className={`mt-2 ${thumbnail ? "sm:flex sm:items-start sm:gap-4" : ""}`}>
+        {thumbnail && (
+          <a
+            href={entry.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mb-3 block shrink-0 sm:mb-0"
+            aria-label={`Watch ${entry.title} on YouTube`}
+          >
+            <img
+              src={thumbnail}
+              alt=""
+              loading="lazy"
+              className="aspect-video w-full rounded border border-dracula-selection/60 object-cover transition-opacity group-hover:opacity-90 sm:w-40"
+            />
+          </a>
+        )}
+
+        <div className="min-w-0">
+          <h3 className="text-base font-medium leading-snug">{title}</h3>
+
+          {entry.authors && (
+            <p className="mt-1 text-xs text-dracula-comment">
+              {entry.authors.join(", ")}
+            </p>
           )}
-        </h3>
 
-        {entry.authors && (
-          <p className="mt-1 text-xs text-dracula-comment">
-            {entry.authors.join(", ")}
-          </p>
-        )}
-
-        {entry.summary && (
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-dracula-foreground/60">
-            {renderSummary(entry.summary, entry.summaryEmphasis)}
-          </p>
-        )}
+          {entry.summary && (
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-dracula-foreground/60">
+              {renderSummary(entry.summary, entry.summaryEmphasis)}
+            </p>
+          )}
+        </div>
       </div>
     </article>
   );
