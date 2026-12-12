@@ -310,7 +310,6 @@ export function ResearchPage() {
                 group.entries.length > 0 && (
                   <details
                     key={group.label}
-                    open
                     className="group mt-2 border-t border-dracula-selection/40 pt-4"
                   >
                     <summary className="cursor-pointer list-none font-mono text-[11px] uppercase tracking-[0.12em] text-dracula-cyan transition-colors hover:text-dracula-green [&::-webkit-details-marker]:hidden">
