@@ -603,12 +603,53 @@ export const sections: Section[] = [
     navLabel: "Recognition",
     entries: [
       {
+        id: "nato-edge-genai-2025",
+        kind: "talk",
+        title:
+          "Deploying Generative AI on Military Edge Devices: Overcoming Challenges in Performance, Security, and Efficiency",
+        summary:
+          "NATO IST-HFM-225, Wachtberg. Compression for constrained, real-time military hardware.",
+        link: "https://www.sto.nato.int/document/deploying-generative-ai-on-military-edge-devices-overcoming-challenges-in-performance-security-and-efficiency-presentation",
+        date: "2025",
+        external: true,
+        keywords: [
+          "NATO STO",
+          "IST-HFM-225",
+          "military edge AI",
+          "generative AI deployment",
+          "model compression",
+          "quantization",
+          "pruning",
+          "knowledge distillation",
+        ],
+      },
+      {
+        id: "wmf-size-performance-paradox-2025",
+        kind: "talk",
+        title:
+          "The Size-Performance Paradox: When Tiny Models Fall Short in Edge Optimization",
+        summary:
+          "We Make Future 2025, Bologna. Why smaller can still miss latency and energy targets.",
+        link: "https://www.wemakefuture.it/i/681cabed81dbbfaced513cab/",
+        date: "2025",
+        external: true,
+        keywords: [
+          "We Make Future 2025",
+          "WMF",
+          "edge AI",
+          "model compression",
+          "hardware-aware optimization",
+          "latency",
+          "energy efficiency",
+        ],
+      },
+      {
         id: "gaia-2025",
         kind: "talk",
         title:
           "Deploying Generative AI: Overcoming Challenges in Performance, Security, and Efficiency",
         summary:
-          "GAIA 2025: practical barriers to deploying generative models, from inference performance to security constraints.",
+          "GAIA 2025. Practical constraints for deploying generative models.",
         link: "https://www.youtube.com/watch?v=8ZbgHLie4rI",
         date: "2025",
         external: true,
@@ -625,7 +666,7 @@ export const sections: Section[] = [
         kind: "talk",
         title: "The Optimization Trap in EdgeAI",
         summary:
-          "EdgeAI Foundation 2025: common failure modes in edge model optimization, and how to avoid speedups that do not survive deployment.",
+          "EdgeAI Foundation 2025. When optimization wins fail in deployment.",
         link: "https://www.youtube.com/watch?v=_gXU6T6DrWo",
         date: "2025",
         external: true,
@@ -657,7 +698,7 @@ export const sections: Section[] = [
         title:
           "Sensitivity Analysis of Hyperparameters in Deep Neural-Network Pruning",
         summary:
-          "tinyML EMEA 2023: how structured pruning affects the learning-rate and weight-decay landscape, and what that means for tuning compressed models.",
+          "tinyML EMEA 2023. How pruning shifts tuning for learning rate and weight decay.",
         link: "https://www.youtube.com/watch?v=-dn0UR7iUyc",
         date: "2023",
         external: true,
